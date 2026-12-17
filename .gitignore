@@ -11,3 +11,6 @@
 *.keystore
 *.jks
 .DS_Store
+.utmp/
+.vscode/
+prompt.txt
