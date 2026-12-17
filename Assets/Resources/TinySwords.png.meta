@@ -1,0 +1,1393 @@
+fileFormatVersion: 2
+guid: 3657ef1a7be79466faabdad9dfa415fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2719317253816621978
+    second: TinySwords_0
+  - first:
+      213: 1974616621944318990
+    second: TinySwords_1
+  - first:
+      213: 7601416247559620650
+    second: TinySwords_2
+  - first:
+      213: 6747837933077524225
+    second: TinySwords_3
+  - first:
+      213: 6172852740720182407
+    second: TinySwords_4
+  - first:
+      213: -4935424908665319775
+    second: TinySwords_5
+  - first:
+      213: -1180298782694318288
+    second: TinySwords_6
+  - first:
+      213: -3256593843675426866
+    second: TinySwords_7
+  - first:
+      213: 7455881459413569552
+    second: TinySwords_8
+  - first:
+      213: 3023737651687699904
+    second: TinySwords_9
+  - first:
+      213: 8891090788176556722
+    second: TinySwords_10
+  - first:
+      213: -1300092632023533998
+    second: TinySwords_11
+  - first:
+      213: -8018996093820501011
+    second: TinySwords_12
+  - first:
+      213: 498412248240282577
+    second: TinySwords_13
+  - first:
+      213: -7764637542724142549
+    second: TinySwords_14
+  - first:
+      213: 6394605582789167886
+    second: TinySwords_15
+  - first:
+      213: -8925821071766954917
+    second: TinySwords_16
+  - first:
+      213: 5512330064791779431
+    second: TinySwords_17
+  - first:
+      213: -6204617417101875790
+    second: TinySwords_18
+  - first:
+      213: -1897918894922007015
+    second: TinySwords_19
+  - first:
+      213: 2814553329637305208
+    second: TinySwords_20
+  - first:
+      213: -7434217462065176093
+    second: TinySwords_21
+  - first:
+      213: -6730711424068498633
+    second: TinySwords_22
+  - first:
+      213: 6489608941130162204
+    second: TinySwords_23
+  - first:
+      213: -4774626740115842054
+    second: TinySwords_24
+  - first:
+      213: 775587961362618014
+    second: TinySwords_25
+  - first:
+      213: -1003470457765324429
+    second: TinySwords_26
+  - first:
+      213: -5553118436065123928
+    second: TinySwords_27
+  - first:
+      213: -903455009116834302
+    second: TinySwords_28
+  - first:
+      213: -6864383622540973764
+    second: TinySwords_29
+  - first:
+      213: 7993752321594557814
+    second: TinySwords_30
+  - first:
+      213: 5009861282813655708
+    second: TinySwords_31
+  - first:
+      213: -1999808487544212570
+    second: TinySwords_32
+  - first:
+      213: 3389998991311123874
+    second: TinySwords_33
+  - first:
+      213: -6405799338499715621
+    second: TinySwords_34
+  - first:
+      213: 6856392190007555475
+    second: TinySwords_35
+  - first:
+      213: -3038676297295336337
+    second: TinySwords_36
+  - first:
+      213: 3438237874201181746
+    second: TinySwords_37
+  - first:
+      213: 2742975377678697808
+    second: TinySwords_38
+  - first:
+      213: 7999651578102460438
+    second: TinySwords_39
+  - first:
+      213: 6305262376441098540
+    second: TinySwords_40
+  - first:
+      213: -4667493057635894026
+    second: TinySwords_41
+  - first:
+      213: -8120731626737795251
+    second: TinySwords_42
+  - first:
+      213: -2531700169716839912
+    second: TinySwords_43
+  - first:
+      213: 916978548237618052
+    second: TinySwords_44
+  - first:
+      213: 142721012176519975
+    second: TinySwords_45
+  - first:
+      213: -4928178295073852967
+    second: TinySwords_46
+  - first:
+      213: -7192463235451886340
+    second: TinySwords_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TinySwords_0
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 447
+        width: 24
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6646bae7d5b034ad0800000000000000
+      internalID: -2719317253816621978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ca29e0b5f376b10800000000000000
+      internalID: 1974616621944318990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_2
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a288ca99dc7ad7960800000000000000
+      internalID: 7601416247559620650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fedfa39d225ad50800000000000000
+      internalID: 6747837933077524225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_4
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7844c6dccd06aa550800000000000000
+      internalID: 6172852740720182407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_5
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae836fc139d18bb0800000000000000
+      internalID: -4935424908665319775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_6
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fdda8b28cbe9fe0800000000000000
+      internalID: -1180298782694318288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_7
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 415
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf800247214ec2d0800000000000000
+      internalID: -3256593843675426866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_8
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 409
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01054c33fac987760800000000000000
+      internalID: 7455881459413569552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_9
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 356
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5b1deaf5976f920800000000000000
+      internalID: 3023737651687699904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_10
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 287
+        width: 60
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2f20ff6ff736b70800000000000000
+      internalID: 8891090788176556722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_11
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 321
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256722da3a425fde0800000000000000
+      internalID: -1300092632023533998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_12
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 322
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de385940a8dc6b090800000000000000
+      internalID: -8018996093820501011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_13
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 355
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbd0109c47bae600800000000000000
+      internalID: 498412248240282577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_14
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 321
+        width: 35
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2af3403b477e3490800000000000000
+      internalID: -7764637542724142549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_15
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 345
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bc0e0c5e33eb850800000000000000
+      internalID: 6394605582789167886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_16
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 351
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c52a8b60d112480800000000000000
+      internalID: -8925821071766954917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_17
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 317
+        width: 24
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768be940dfabf7c40800000000000000
+      internalID: 5512330064791779431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_18
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 287
+        width: 60
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5e0762555c4e9a0800000000000000
+      internalID: -6204617417101875790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_19
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 321
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91efba712dc39a5e0800000000000000
+      internalID: -1897918894922007015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_20
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 319
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bac66575d4f0720800000000000000
+      internalID: 2814553329637305208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_21
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1699e3b9a54d890800000000000000
+      internalID: -7434217462065176093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_22
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bcbb2ee95b792a0800000000000000
+      internalID: -6730711424068498633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_23
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c102343d2f8bf0a50800000000000000
+      internalID: 6489608941130162204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_24
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb5054e64e1dbdb0800000000000000
+      internalID: -4774626740115842054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_25
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e969611442173ca00800000000000000
+      internalID: 775587961362618014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_26
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 281
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3799c4e6fe4f212f0800000000000000
+      internalID: -1003470457765324429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_27
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 132
+        width: 99
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a16aae343c5fe2b0800000000000000
+      internalID: -5553118436065123928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_28
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 159
+        width: 60
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2063b07b4784673f0800000000000000
+      internalID: -903455009116834302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_29
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 227
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39af60e67fccb0a0800000000000000
+      internalID: -6864383622540973764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_30
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 159
+        width: 60
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675091f32638fee60800000000000000
+      internalID: 7993752321594557814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_31
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 233
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a37181b4a968540800000000000000
+      internalID: 5009861282813655708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_32
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 229
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3bd19a6c04f34e0800000000000000
+      internalID: -1999808487544212570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_33
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 212
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a538022f12bb0f20800000000000000
+      internalID: 3389998991311123874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_34
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 220
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddca46e0770a17a0800000000000000
+      internalID: -6405799338499715621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_35
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 182
+        width: 37
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395b92ebe5cc62f50800000000000000
+      internalID: 6856392190007555475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_36
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 187
+        width: 49
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cef48d10474d5d0800000000000000
+      internalID: -3038676297295336337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_37
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 159
+        width: 60
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e3e09412317bf20800000000000000
+      internalID: 3438237874201181746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_38
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 159
+        width: 60
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0558e26b291011620800000000000000
+      internalID: 2742975377678697808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_39
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 159
+        width: 60
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610b0bfe9b8740f60800000000000000
+      internalID: 7999651578102460438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_40
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 35
+        width: 53
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21386389bac08750800000000000000
+      internalID: 6305262376441098540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_41
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 27
+        width: 61
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fcb2042bcbb93fb0800000000000000
+      internalID: -4667493057635894026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_42
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 33
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f73086c9d5d4f80800000000000000
+      internalID: -8120731626737795251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_43
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 34
+        width: 61
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a4b32fb189ddcd0800000000000000
+      internalID: -2531700169716839912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_44
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 38
+        width: 53
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b4b5a9123c9bc00800000000000000
+      internalID: 916978548237618052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_45
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 34
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72304c0210c0bf100800000000000000
+      internalID: 142721012176519975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_46
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 10
+        width: 75
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1355483f79b9bb0800000000000000
+      internalID: -4928178295073852967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TinySwords_47
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 23
+        width: 113
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf465de6bcc3f2c90800000000000000
+      internalID: -7192463235451886340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TinySwords_0: -2719317253816621978
+      TinySwords_1: 1974616621944318990
+      TinySwords_10: 8891090788176556722
+      TinySwords_11: -1300092632023533998
+      TinySwords_12: -8018996093820501011
+      TinySwords_13: 498412248240282577
+      TinySwords_14: -7764637542724142549
+      TinySwords_15: 6394605582789167886
+      TinySwords_16: -8925821071766954917
+      TinySwords_17: 5512330064791779431
+      TinySwords_18: -6204617417101875790
+      TinySwords_19: -1897918894922007015
+      TinySwords_2: 7601416247559620650
+      TinySwords_20: 2814553329637305208
+      TinySwords_21: -7434217462065176093
+      TinySwords_22: -6730711424068498633
+      TinySwords_23: 6489608941130162204
+      TinySwords_24: -4774626740115842054
+      TinySwords_25: 775587961362618014
+      TinySwords_26: -1003470457765324429
+      TinySwords_27: -5553118436065123928
+      TinySwords_28: -903455009116834302
+      TinySwords_29: -6864383622540973764
+      TinySwords_3: 6747837933077524225
+      TinySwords_30: 7993752321594557814
+      TinySwords_31: 5009861282813655708
+      TinySwords_32: -1999808487544212570
+      TinySwords_33: 3389998991311123874
+      TinySwords_34: -6405799338499715621
+      TinySwords_35: 6856392190007555475
+      TinySwords_36: -3038676297295336337
+      TinySwords_37: 3438237874201181746
+      TinySwords_38: 2742975377678697808
+      TinySwords_39: 7999651578102460438
+      TinySwords_4: 6172852740720182407
+      TinySwords_40: 6305262376441098540
+      TinySwords_41: -4667493057635894026
+      TinySwords_42: -8120731626737795251
+      TinySwords_43: -2531700169716839912
+      TinySwords_44: 916978548237618052
+      TinySwords_45: 142721012176519975
+      TinySwords_46: -4928178295073852967
+      TinySwords_47: -7192463235451886340
+      TinySwords_5: -4935424908665319775
+      TinySwords_6: -1180298782694318288
+      TinySwords_7: -3256593843675426866
+      TinySwords_8: 7455881459413569552
+      TinySwords_9: 3023737651687699904
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
