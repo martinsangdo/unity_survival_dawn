@@ -19,6 +19,43 @@ public static class RelayChecks
         EditorApplication.EnterPlaymode();
     }
     static void Require(bool result, string test) { if (!result) throw new System.Exception(test); }
+    static void CheckTerrain(GameManager g)
+    {
+        var board = g.board;
+        int half = g.night.size / 2;
+        var seen = new System.Collections.Generic.HashSet<Vector2Int>();
+        var pending = new System.Collections.Generic.Queue<Vector2Int>();
+        var directions = new[] { Vector2Int.left, Vector2Int.right, Vector2Int.up, Vector2Int.down };
+        pending.Enqueue(Vector2Int.zero);
+        seen.Add(Vector2Int.zero);
+        while (pending.Count > 0)
+        {
+            var cell = pending.Dequeue();
+            foreach (var direction in directions)
+            {
+                var next = cell + direction;
+                if (board.Open(next) && seen.Add(next)) pending.Enqueue(next);
+            }
+        }
+        for (int y = -half; y < g.night.size - half; y++)
+            for (int x = -half; x < g.night.size - half; x++)
+            {
+                var cell = new Vector2Int(x, y);
+                if (board.Open(cell)) Require(seen.Contains(cell), $"isolated {cell} on night {g.number}");
+            }
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            Vector2 p = Vector2.right * (side * (half - 1));
+            for (int j = 0; j < 500 && p.magnitude > .1f; j++)
+            {
+                p = Vector2.MoveTowards(p, board.Step(p, Vector2.zero), .13f);
+                Require(board.Open(p), "route crossed blocked terrain");
+            }
+            Require(p.magnitude < .1f, "routing");
+        }
+    }
+
     static void CheckAnimations(GameManager g)
     {
         g.Begin();
@@ -273,12 +310,7 @@ public static class RelayChecks
             {
                 g.number = i; g.Preview(); g.Begin();
                 Require(g.Count == 5 && g.remaining >= 120, "setup");
-                if (g.night.river || g.night.cliffs)
-                {
-                    Vector2 p = Vector2.right * 10;
-                    for (int j = 0; j < 100 && p.magnitude > .1f; j++) p = g.board.Step(p, Vector2.zero);
-                    Require(p.magnitude < .1f, "routing");
-                }
+                if (g.night.river || g.night.cliffs) CheckTerrain(g);
                 for (int j = 0; j < 80; j++) g.Tick(.1f);
                 Require(g.Count > 5, "wave");
             }

@@ -124,14 +124,25 @@ namespace Torchlight
                 sites[i].sprite = Art.Get(night.towers ? "tower" : "mine");
                 sites[i].transform.position = new Vector2(i < 2 ? -3 : 3, i % 2 == 0 ? -5 : 5);
             }
+            int radius = night.size / 2 - 1;
+            Vector2 grove = Vector2.zero;
             for (int i = 0; i < trees.Length; i++)
             {
                 var r = trees[i]; r.enabled = i < night.trees;
                 if (!r.enabled) continue;
+                // Keep starter trees close. Group the rest in groves with scattered outliers.
+                if (i >= 12 && (i - 12) % 9 == 0)
+                    grove = new Vector2(Random.Range(2 - radius, radius - 1), Random.Range(2 - radius, radius - 1));
+                int attempts = 0;
                 Vector2 p;
                 do
                 {
-                    int edge = i < 12 ? 4 : night.size / 2 - 1;
+                    if (i >= 12 && (i - 12) % 9 < 7 && attempts++ < 8)
+                    {
+                        p = grove + new Vector2(Random.Range(-2, 3), Random.Range(-2, 3));
+                        continue;
+                    }
+                    int edge = i < 12 ? 4 : radius;
                     p = number == 1 && i == 0 ? Vector2.up * 3 : new Vector2(Random.Range(-edge, edge + 1), Random.Range(-edge, edge + 1));
                 } while (p.magnitude < 2.4f || !board.Open(p) || Occupied(p, i));
                 r.transform.position = p;
