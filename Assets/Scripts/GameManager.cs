@@ -5,6 +5,7 @@ namespace Torchlight
     {
         public NightData data;
         public NightData.Night night;
+        public NightPlan Plan => NightPlan.For(number);
         public enum State { Prep, Playing, Victory, Defeat }
         public State state;
         public bool choosing;
@@ -21,8 +22,13 @@ namespace Torchlight
         public CombatUnit Selected { get; private set; }
         public EnemyController Priority { get; private set; }
         public void ClearSelection() { Selected = null; mode = 0; }
+        public BossFight Boss { get; private set; }
+        public bool BossPending => night.finale && (Boss == null || !Boss.Defeated);
+        public bool IsBoss(UnitController unit) => Boss != null && !Boss.Defeated && Boss.body == unit;
+        public void SpawnBoss(EnemyController body, Vector2 pos) => Boss = new BossFight(this, body, pos);
         public void Removed(UnitController unit)
         {
+            if (IsBoss(unit)) Boss.Kill();
             if (unit == Selected) ClearSelection();
             if (unit == Priority) Priority = null;
         }
@@ -63,9 +69,9 @@ namespace Torchlight
         void Awake()
         {
             Application.targetFrameRate = 60; QualitySettings.vSyncCount = 0;
-            Screen.orientation = ScreenOrientation.Portrait;
+            Screen.orientation = ScreenOrientation.AutoRotation;
             save = JsonUtility.FromJson<Profile>(PlayerPrefs.GetString(Key, "")) ?? new Profile();
-            number = save.unlocked;
+            number = Mathf.Clamp(save.unlocked, 1, data.Count);
             Art.Build(); board = new Board();
             for (int i = 0; i < 100; i++) digits[i] = Art.Get(i.ToString());
             pan = Camera.main.gameObject.AddComponent<CameraPanController>(); pan.game = this;
@@ -95,7 +101,7 @@ namespace Torchlight
             ads.caravan.AddListener(() => { if (Running && !usedWood) { usedWood = true; wood += 50; } });
             ads.revive.AddListener(() =>
             {
-                if (state != State.Defeat || remaining >= 30 || revived) return;
+                if (state != State.Defeat || remaining <= 0 || remaining >= 30 || revived) return;
                 revived = true; fuel = MaxFuel * .45f; stun = 3; state = State.Playing; hud.Refresh();
             });
             ads.reward.AddListener(() =>
@@ -115,8 +121,9 @@ namespace Torchlight
         public void Preview()
         {
             Guide.Skip(); ClearSelection(); Priority = null;
+            Boss = null;
             state = State.Prep; night = data.nights[number - 1]; pan.transform.position = new Vector3(0, 0, -10);
-            pan.SnapToCampfire(); board.Generate(night); lights.Clear(); enemies.Clear(); effects.Clear();
+            pan.SnapToCampfire(); board.Generate(night, Plan); lights.Clear(); enemies.Clear(); effects.Clear();
             foreach (var u in allies) u.gameObject.SetActive(false);
             for (int i = 0; i < 4; i++)
             {
@@ -132,14 +139,14 @@ namespace Torchlight
                 if (!r.enabled) continue;
                 // Keep starter trees close. Group the rest in groves with scattered outliers.
                 if (i >= 12 && (i - 12) % 9 == 0)
-                    grove = new Vector2(Random.Range(2 - radius, radius - 1), Random.Range(2 - radius, radius - 1));
+                    grove = Plan.groves[((i - 12) / 9) % Plan.groves.Length];
                 int attempts = 0;
                 Vector2 p;
                 do
                 {
-                    if (i >= 12 && (i - 12) % 9 < 7 && attempts++ < 8)
+                    if (i >= 12 && (i - 12) % 9 < 7 && attempts++ < 24)
                     {
-                        p = grove + new Vector2(Random.Range(-2, 3), Random.Range(-2, 3));
+                        p = grove + new Vector2(Random.Range(-4, 5), Random.Range(-4, 5));
                         continue;
                     }
                     int edge = i < 12 ? 4 : radius;
@@ -165,9 +172,17 @@ namespace Torchlight
             Hire(0, true); Hire(0, true); Hire(1, true); Hire(2, true); Hire(2, true);
             waves.Reset(); hud.Refresh();
         }
+        public static readonly string[] Roles = { "pawn", "archer", "knight", "guardian", "healer", "ranger" };
+        public static readonly int[] UnlockNight = { 1, 1, 1, 13, 37, 61 };
+        public int Price(int kind) => kind switch
+        {
+            0 => data.pawn, 1 => data.archer, 2 => data.knight, 3 => 40, 4 => 35, 5 => 45,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(kind))
+        };
         public void Hire(int kind, bool free = false)
         {
-            int price = kind == 0 ? data.pawn : kind == 1 ? data.archer : data.knight;
+            if (kind < 0 || kind >= Roles.Length || save.unlocked < UnlockNight[kind]) return;
+            int price = Price(kind);
             if (!Running) return;
             if (!free && Guide.Active && !(Guide.Current == FirstNight.Step.Archer && kind == 1)) return;
             if (Count >= 30) { hud.Notify("Unit limit reached."); return; }
@@ -178,7 +193,9 @@ namespace Torchlight
                 if (!free) { if (kind == 0) wood -= price; else gold -= price; }
                 u.gameObject.SetActive(true);
                 Vector2 p = Quaternion.Euler(0, 0, 137 * i) * Vector3.right;
-                u.Init(this, kind == 0 ? "pawn" : kind == 1 ? "archer" : "knight", p, kind == 0 ? 45 : kind == 1 ? 70 : 140 + Level(4) * data.plateHealth);
+                int health = kind switch { 0 => 45, 1 => 70, 2 => 140 + Level(4) * data.plateHealth,
+                    3 => 240, 4 => 65, _ => 80 };
+                u.Init(this, Roles[kind], p, health);
                 if (u is PawnGatherer worker)
                 {
                     worker.cargo = 0; worker.tree = worker.order = null; worker.load.enabled = false;
@@ -186,7 +203,7 @@ namespace Torchlight
                 else
                 {
                     if (!free && kind == 1) Guide.Recruited();
-                    var c = (CombatUnit)u; c.bow = kind == 1; c.Assign(p * (c.bow ? 1.3f : 2), false);
+                    var c = (CombatUnit)u; c.Assign(p * (c.bow ? 1.3f : 2), false);
                 }
                 return;
             }
@@ -275,7 +292,7 @@ namespace Torchlight
                 }
                 if (Selected)
                 {
-                    if (Selected.bow && !PermanentLight(p)) { hud.Notify("Choose a lit spot for the archer"); return; }
+                    if (Selected.bow && !PermanentLight(p)) { hud.Notify("Choose a lit spot for ranged defenders"); return; }
                     Selected.Assign(p); hud.Notify(""); hud.MarkDestination(p); ClearSelection(); return;
                 }
                 if (p.magnitude < .66f) { Refuel(); return; }
@@ -295,23 +312,42 @@ namespace Torchlight
             if (night.cliffs && Lit(p)) foreach (var s in sites)
                     if (s.enabled && Vector2.Distance(s.transform.position, p) < .8f) { s.enabled = false; gold += 30; hud.Gain(p, 30, true); return; }
             var t = ClosestTree(p, true);
-            if (!t) { if (!Guide.Active && !Occupied(p, trees.Length) && p.magnitude >= 1) hud.BuildAt(p); return; }
+            if (!t) return;
             PawnGatherer best = null;
-            float distance = 1000;
-            foreach (var u in allies) if (u is PawnGatherer a && a.gameObject.activeSelf)
+            int bestPriority = int.MaxValue;
+            float distance = float.PositiveInfinity;
+            foreach (var u in allies)
+            {
+                if (!(u is PawnGatherer pawn) || !pawn.gameObject.activeSelf) continue;
+                // A repeated tap acknowledges the existing job without restarting the chop.
+                if (pawn.tree == t || pawn.order == t)
                 {
-                    float d = Vector2.Distance(a.P, p) + (a.cargo > 0 ? 50 : 0);
-                    if (d < distance) { best = a; distance = d; }
+                    Spark(t.transform.position);
+                    Guide.Ordered();
+                    return;
                 }
-            if (!best) hud.Notify("Hire a pawn to gather wood");
-            if (best) { best.tree = null; best.order = t; Spark(t.transform.position); Guide.Ordered(); }
+                bool busy = (pawn.tree && pawn.tree.enabled) || (pawn.order && pawn.order.enabled);
+                int priority = pawn.cargo > 0 ? 2 : busy ? 1 : 0;
+                float d = Vector2.SqrMagnitude(pawn.P - (Vector2)t.transform.position);
+                if (priority > bestPriority || (priority == bestPriority && d >= distance)) continue;
+                best = pawn;
+                bestPriority = priority;
+                distance = d;
+            }
+            if (!best) { hud.Notify("Hire a pawn to gather wood"); return; }
+            best.tree = null;
+            best.order = t;
+            Spark(t.transform.position);
+            Guide.Ordered();
         }
         public void Refuel()
         {
             if (!Running || Guide.Active && Guide.Current != FirstNight.Step.Refuel) return;
             if (wood < data.refuel) { hud.Notify("Need wood. Tap a tree or claim +50 wood."); return; }
-            if (fuel >= MaxFuel) { hud.Notify("The fire is full."); return; }
-            Guide.Fueled(); hud.Notify("");
+            if (fuel >= MaxFuel) { hud.Notify("Campfire fuel is full."); return; }
+            Guide.Fueled();
+            hud.Notify($"Campfire refueled • {data.refuel} wood used");
+            hud.MarkDestination(fire.transform.position);
             wood -= data.refuel; fuel = Mathf.Min(MaxFuel, fuel + MaxFuel * data.refill / 100);
         }
         void Pulse() => fire.Set((5.4f + Level(0) * data.hearthRadius) * Mathf.Clamp01(fuel / MaxFuel));
@@ -328,6 +364,11 @@ namespace Torchlight
         {
             if (!Running || Guide.Paused || hud.MenuOpen) return;
             remaining = Mathf.Max(0, remaining - dt); flare -= dt; stun -= dt;
+            if (remaining <= 0 && BossPending)
+            {
+                Guide.Skip(); state = State.Defeat;
+                ads.ShowInterstitial_GameOver(); hud.Refresh(); return;
+            }
             fuel -= data.burn * night.wind * (1 - Level(0) * data.hearthSavings) * dt;
             dark.enabled = flare <= 0; Pulse();
             if ((sparks -= dt) <= 0) { Spark(Vector2.up * .3f); sparks = .18f; }
@@ -350,7 +391,7 @@ namespace Torchlight
                 if (state == State.Victory)
                 {
                     earned = night.finale ? 25 : 10; save.embers += earned;
-                    save.unlocked = Mathf.Min(60, Mathf.Max(number + 1, save.unlocked));
+                    save.unlocked = Mathf.Max(save.unlocked, Mathf.Min(data.Count, number + 1));
                     save.gold = Mathf.Max(0, gold - 20 - Level(5) * data.supplies); Persist();
                 }
                 ads.ShowInterstitial_GameOver(); hud.Refresh(); return;
@@ -370,24 +411,32 @@ namespace Torchlight
             var r = e.GetComponent<SpriteRenderer>(); r.sprite = sprite; r.sortingLayerName = "VFX"; r.color = color;
             e.time = duration; e.target = null; e.sequence = null; return e;
         }
-        public void Finish(Vector2 pos, bool explosion, float scale)
+        public void Finish(Vector2 pos, bool explosion, float scale, Sprite[][] defeat = null)
         {
-            var sequence = CharacterArt.Get(explosion ? "blast" : "death");
-            var e = Fx(pos, sequence[0][0], sequence.Length * sequence[0].Length / 14f, Color.white);
+            var sequence = defeat ?? CharacterArt.Get(explosion ? "blast" : "death");
+            float fps = defeat == null ? 14 : 10;
+            var e = Fx(pos, sequence[0][0], sequence.Length * sequence[0].Length / fps, Color.white);
             if (!e) return;
-            e.sequence = sequence;
+            e.sequence = sequence; e.sequenceFps = fps;
             e.transform.localScale = Vector3.one * scale;
         }
         public void Number(Vector2 p, float damage) => Fx(p + Vector2.up * .4f, digits[Mathf.Clamp((int)damage, 0, 99)], .55f, Color.white);
+        public void Heal(UnitController unit, float amount)
+        {
+            float restored = Mathf.Min(amount, unit.MaxHealth - unit.hp);
+            unit.hp += restored;
+            Fx(unit.P + Vector2.up * .4f, digits[Mathf.CeilToInt(restored)], .55f, Color.green);
+        }
         public void Spark(Vector2 p)
         {
             var e = Fx(p + Random.insideUnitCircle * .16f, Art.Get("white"), .6f, new Color(1, .65f, .18f));
             if (e) e.transform.localScale = Vector3.one * .075f;
         }
-        public void Shoot(Vector2 p, EnemyController enemy, float damage)
+        public void Shoot(Vector2 p, UnitController enemy, float damage, float pierceRange = 0)
         {
-            var e = Fx(p, Art.Get("arrow"), 2, perk == 2 ? Color.red : Color.white);
-            if (e) { e.target = enemy; e.life = enemy.life; e.damage = damage; }
+            var e = Fx(p, Art.Get("arrow"), 2, enemy is EnemyController && perk == 2 ? Color.red : Color.white);
+            if (e) { e.target = enemy; e.life = enemy.life; e.damage = damage; e.origin = p; e.pierceRange = pierceRange; }
+            else enemy.Hurt(damage);
         }
     }
 }

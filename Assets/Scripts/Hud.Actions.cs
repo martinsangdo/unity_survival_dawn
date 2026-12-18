@@ -10,16 +10,17 @@ namespace Torchlight
         // Atlas slots match InterfaceAtlas.Bake. All interactive objects are built once.
         const int Panel = 3, Coin = 4, Log = 5, Flame = 6, Pawn = 7, Archer = 8, Knight = 9, Close = 10, Gear = 11, Hammer = 12, Swords = 13, Bag = 14, Moon = 15;
         readonly Sprite[] icons = new Sprite[16];
-        readonly Button[] main = new Button[3], hires = new Button[3];
+        readonly Button[] main = new Button[3], hires = new Button[6];
+        readonly Text[] unlocks = new Text[6];
         readonly Image[] symbolsByButton = new Image[3];
+        readonly RectTransform[] captionStrips = new RectTransform[3];
         readonly Text[] captions = new Text[3];
         readonly Image[] resourceIcons = new Image[12];
-        Button supplies, scout, build, pack;
-        RectTransform dock, tray, recruits, construction, modal, inventory, help, settings;
+        Button supplies, scout, pack;
+        RectTransform dock, tray, recruits, modal, inventory, help, settings;
         Image threat, hand, fireIcon;
         Text labelsOption, alertsOption;
-        bool labels = true, alerts = true, atSpot;
-        Vector2 spot;
+        bool labels = true, alerts = true;
         float clickTime;
         Transform pressed;
         public bool MenuOpen => modal && modal.gameObject.activeSelf;
@@ -66,6 +67,13 @@ namespace Torchlight
             });
             return button;
         }
+        static Sprite Portrait(string role)
+        {
+            var idle = CharacterArt.Get(role)[0][0];
+            Vector2 center = idle.rect.center;
+            return Sprite.Create(idle.texture, new Rect(center.x - 25, center.y - 25, 50, 50),
+                Vector2.one * .5f, 64, 0, SpriteMeshType.FullRect);
+        }
         void Price(Button button, Sprite sprite, string name, int cost, bool gold)
         {
             var r = (RectTransform)button.transform;
@@ -85,52 +93,58 @@ namespace Torchlight
             foreach (var picture in b.GetComponentsInChildren<Image>(true))
                 if (picture != b.image) picture.color = active ? Color.white : Color.gray;
         }
+        const float StatusHeight = .095f;
         void InitActions()
         {
-            var top = Box("Status", root, 0, .878f, 1, .122f);
+            var top = Box("Status", root, 0, 1 - StatusHeight, 1, StatusHeight);
             top.gameObject.AddComponent<Image>().color = Ink;
-            Picture(top, icons[Moon], .025f, .54f, .085f, .42f);
-            stats[0] = Caption(top, "", .10f, .54f, .1f, .42f, 30, Gold);
-            stats[1] = Caption(top, "", .34f, .51f, .32f, .49f, 43, Color.white);
-            pack = ActionButton(top, "Backpack", .86f, .49f, .125f, .51f, () => TogglePack(), 0);
+            Picture(top, icons[Moon], .01f, .18f, .045f, .64f);
+            stats[0] = Caption(top, "", .055f, 0, .045f, 1, 30, Gold);
+            stats[1] = Caption(top, "", .105f, 0, .135f, 1, 43, Color.white);
+            pack = ActionButton(top, "Backpack", .92f, .02f, .08f, .96f, () => TogglePack(), 0);
             Picture(pack.transform, icons[Bag], .12f, .18f, .76f, .76f);
             int[] items = { Log, Coin, Knight };
             for (int i = 0; i < 3; i++)
             {
-                float x = .025f + i * .32f;
-                Picture(top, icons[items[i]], x, .195f, .105f, .34f);
-                stats[i + 3] = Caption(top, "", x + .097f, .19f, .18f, .34f, 29, Color.white);
+                float x = .545f + i * .125f;
+                Picture(top, icons[items[i]], x, .17f, .046f, .66f);
+                stats[i + 3] = Caption(top, "", x + .046f, 0, .077f, 1, 29, Color.white);
             }
-            var track = Box("Fuel", top, .105f, .06f, .74f, .09f);
+            var track = Box("Fuel", top, .291f, .41f, .16f, .18f);
             track.gameObject.AddComponent<Image>().color = new Color32(66, 56, 54, 255);
             fuelBar = Box("Level", track, 0, 0, 1, 1).gameObject.AddComponent<Image>();
-            Picture(top, icons[Flame], .02f, 0, .09f, .23f);
-            stats[2] = Caption(top, "", .85f, .01f, .135f, .21f, 23, Gold);
+            Picture(top, icons[Flame], .244f, .12f, .046f, .76f);
+            stats[2] = Caption(top, "", .455f, 0, .08f, 1, 26, Gold);
             dock = Box("Actions", root, .092f, .009f, .816f, .123f);
-            int[] symbols = { Hammer, Flame, Swords };
+            Sprite[] symbols = { Art.Get("beacon"), icons[Flame], icons[Swords] };
             string[] titles = { "Build", "Refuel", "Recruit" };
             for (int i = 0; i < 3; i++)
             {
                 int index = i;
                 var b = main[i] = ActionButton(dock, titles[i], i / 3f + .024f, 0, .285f, 1, () => Primary(index), 0);
                 var r = (RectTransform)b.transform;
-                var icon = symbolsByButton[i] = Picture(r, icons[symbols[i]], .26f, .437f, .48f, .42f);
+                var icon = symbolsByButton[i] = Picture(r, symbols[i], .26f, .437f, .48f, .42f);
                 if (i == 1) fireIcon = icon;
-                captions[i] = Caption(r, titles[i], .07f, .268f, .86f, .178f, 24, Ink);
+                // Keep the caption clear of both the frame texture and the low-fuel pulse.
+                var strip = captionStrips[i] = Box("Caption", r, 0, 0, 1, .31f);
+                var background = strip.gameObject.AddComponent<Image>();
+                background.color = new Color32(16, 28, 41, 255);
+                background.raycastTarget = false;
+                captions[i] = Caption(strip, i == 1 ? "Refuel camp" : titles[i], .025f, 0, .95f, 1, 24, Color.white);
             }
             tray = Box("Options", root, .055f, .14f, .89f, .155f);
             recruits = Box("Recruit panel", tray, 0, 0, 1, 1);
-            construction = Box("Build panel", tray, 0, 0, 1, 1);
-            string[] names = { "Pawn", "Archer", "Knight" };
-            int[] costs = { g.data.pawn, g.data.archer, g.data.knight };
-            for (int i = 0; i < 3; i++)
+            string[] names = { "Pawn", "Archer", "Knight", "Guardian", "Healer", "Ranger" };
+            for (int i = 0; i < hires.Length; i++)
             {
                 int id = i;
-                hires[i] = ActionButton(recruits, names[i], .333f * i, 0, .33f, 1, () => { g.Hire(id); CloseTray(); });
-                Price(hires[i], icons[Pawn + i], names[i], costs[i], i > 0);
+                hires[i] = ActionButton(recruits, names[i], .333f * (i % 3), i < 3 ? .5f : 0, .33f, .5f,
+                    () => { g.Hire(id); CloseTray(); });
+                var portrait = i < 3 ? icons[Pawn + i] : Portrait(GameManager.Roles[i]);
+                Price(hires[i], portrait, names[i], g.Price(i), i > 0);
+                if (i >= 3) unlocks[i] = Caption((RectTransform)hires[i].transform, "Night " + GameManager.UnlockNight[i],
+                    .03f, .67f, .94f, .24f, 24, Color.white);
             }
-            build = ActionButton(construction, "Beacon", .3f, 0, .4f, 1, ConfirmBeacon);
-            Price(build, Art.Get("beacon"), "Beacon", g.data.beacon, false);
             tray.gameObject.SetActive(false);
             InitBag();
             FitActions();
@@ -138,13 +152,14 @@ namespace Torchlight
         void FitActions()
         {
             if (!dock) return;
-            // Keep the action tiles square even in a wide editor Game view.
             float aspect = world.targetTexture ? 1f / world.aspect : safe.height / Mathf.Max(1, safe.width);
-            float width = Mathf.Min(.95f, .46f * aspect);
-            dock.anchorMin = new Vector2(.5f - width / 2, .009f);
-            dock.anchorMax = new Vector2(.5f + width / 2, .009f + Mathf.Min(.123f, width * .28f / aspect));
-            float menuWidth = Mathf.Min(.91f, aspect * .68f);
-            foreach (var rect in new[] { tray, inventory, help, settings })
+            float width = Mathf.Min(.45f, .51f * aspect);
+            dock.anchorMin = new Vector2(.99f - width, .012f);
+            dock.anchorMax = new Vector2(.99f, .154f);
+            tray.anchorMin = new Vector2(.99f - Mathf.Min(.48f, .64f * aspect), .165f);
+            tray.anchorMax = new Vector2(.99f, .605f);
+            float menuWidth = Mathf.Min(.91f, aspect * 1.05f);
+            foreach (var rect in new[] { inventory, help, settings })
             {
                 rect.anchorMin = new Vector2(.5f - menuWidth / 2, rect.anchorMin.y);
                 rect.anchorMax = new Vector2(.5f + menuWidth / 2, rect.anchorMax.y);
@@ -156,7 +171,7 @@ namespace Torchlight
             modal.gameObject.AddComponent<Image>().color = new Color(0, .02f, .07f, .77f);
             RectTransform Page(string name)
             {
-                var r = Box(name + " panel", modal, .06f, .18f, .88f, .64f);
+                var r = Box(name + " panel", modal, .06f, .05f, .88f, .90f);
                 Picture(r, icons[Panel], 0, 0, 1, 1, true);
                 Caption(r, name, .12f, .84f, .76f, .125f, 38, Ink);
                 var close = ActionButton(r, "Close", .81f, .85f, .15f, .108f, TogglePack, 2);
@@ -178,7 +193,7 @@ namespace Torchlight
             Row(inventory, Moon, "Center camp", .39f, () => { g.pan.SnapToCampfire(); TogglePack(); });
             Row(inventory, Pawn, "Help", .24f, () => PageOnly(help));
             Row(inventory, Gear, "Settings", .09f, () => PageOnly(settings));
-            Caption(help, "Keep the fire lit until 00:00.\nTap the fire to spend " + g.data.refuel + " wood.\n\nTap a tree to send a pawn.\nTap open ground to build.\n\nTap a defender, then a position.\nArchers need camp or beacon light.\nTap an enemy to focus attacks.\nDrag the map to explore.", .06f, .21f, .88f, .63f, 26, Ink);
+            Caption(help, "Keep the fire lit until 00:00.\nRefuel camp spends " + g.data.refuel + " wood.\nOnly the campfire uses fuel.\nTap a tree to send a pawn.\nTap Build to place a beacon.\n\nTap a defender, then a position.\nArchers and Rangers need light.\nGuardians absorb nearby damage.\nHealers restore nearby allies.\nRanger arrows pierce enemies.\nTap an enemy to focus attacks.\nDrag to pan. Pinch to zoom.", .06f, .21f, .88f, .63f, 26, Ink);
             Row(help, Bag, "Back", .06f, () => PageOnly(inventory));
             labelsOption = Row(settings, Hammer, "Labels", .57f, () => { labels = !labels; SaveOptions(); }).GetComponentInChildren<Text>();
             alertsOption = Row(settings, Swords, "Alerts", .4f, () => { alerts = !alerts; SaveOptions(); }).GetComponentInChildren<Text>();
@@ -215,42 +230,31 @@ namespace Torchlight
         {
             bool open = tray.gameObject.activeSelf;
             tray.gameObject.SetActive(false);
-            if (open) HideBeacon();
             return open;
-        }
-        void Options(bool recruit)
-        {
-            construction.gameObject.SetActive(!recruit);
-            recruits.gameObject.SetActive(recruit);
-            tray.gameObject.SetActive(true);
-            UpdateButtons();
-        }
-        public void BuildAt(Vector2 point)
-        {
-            spot = point; atSpot = true;
-            PreviewBeacon(point, false);
-            Options(false);
-        }
-        void ConfirmBeacon()
-        {
-            CloseTray(); g.mode = 1;
-            if (atSpot) g.Tap(spot);
-            else Notify("Choose a spot • Build cancels");
         }
         void Primary(int id)
         {
-            bool same = tray.gameObject.activeSelf && (id == 0 && construction.gameObject.activeSelf || id == 2 && recruits.gameObject.activeSelf);
-            bool cancel = g.mode == 1 && id == 0;
+            bool cancel = id == 0 && g.mode == 1 || id == 2 && tray.gameObject.activeSelf;
             CloseTray(); g.ClearSelection(); Notify("");
             HideBeacon();
-            if (cancel || same) return;
-            atSpot = false;
-            if (id == 1) g.Refuel(); else Options(id == 2);
+            if (cancel) return;
+            if (id == 0)
+            {
+                g.mode = 1;
+                Notify(g.wood < g.data.beacon ? $"Beacon needs {g.data.beacon} wood." :
+                    $"Beacon • {g.data.beacon} wood\nChoose a spot or tap Cancel.");
+            }
+            else if (id == 1) g.Refuel();
+            else
+            {
+                tray.gameObject.SetActive(true);
+                UpdateButtons();
+            }
         }
         public bool WorldArea(Vector2 p)
         {
             bool Inside(RectTransform r) => r.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(r, p);
-            return !MenuOpen && p.y < safe.yMin + .878f * safe.height && !Inside(dock) && !Inside(tray)
+            return !MenuOpen && safe.Contains(p) && p.y < safe.yMin + (1 - StatusHeight) * safe.height && !Inside(dock) && !Inside(tray) && !Inside((RectTransform)hint.transform.parent)
                 && !Inside((RectTransform)skip.transform.parent) && !Inside((RectTransform)next.transform.parent);
         }
         void UpdateButtons()
@@ -262,14 +266,16 @@ namespace Torchlight
             {
                 main[i].interactable = !guided || i == 1 && step == Step.Refuel || i == 2 && step == Step.Archer;
                 bool show = labels || guided;
-                if (captions[i].enabled != show)
+                var strip = captionStrips[i].gameObject;
+                if (strip.activeSelf != show)
                 {
-                    captions[i].enabled = show;
+                    strip.SetActive(show);
                     var rect = symbolsByButton[i].rectTransform;
                     rect.anchorMin = show ? new Vector2(.26f, .437f) : new Vector2(.2f, .28f);
                     rect.anchorMax = show ? new Vector2(.74f, .857f) : new Vector2(.8f, .86f);
                 }
-                bool highlight = i == 0 && (g.mode == 1 || construction.gameObject.activeInHierarchy) || i == 2 && recruits.gameObject.activeInHierarchy;
+                if (i == 0) captions[i].text = g.mode == 1 ? "Cancel" : "Build";
+                bool highlight = i == 0 && g.mode == 1 || i == 2 && recruits.gameObject.activeInHierarchy;
                 main[i].image.sprite = icons[highlight ? 1 : 0];
             }
             if (tray.gameObject.activeSelf)
@@ -280,7 +286,13 @@ namespace Torchlight
                 Available(hires[0], !guided && capacity && workers < 5 && g.wood >= g.data.pawn);
                 Available(hires[1], capacity && defenders < 8 && g.gold >= g.data.archer);
                 Available(hires[2], !guided && capacity && defenders < 8 && g.gold >= g.data.knight);
-                Available(build, g.wood >= g.data.beacon);
+                for (int i = 3; i < hires.Length; i++)
+                {
+                    bool locked = g.save.unlocked < GameManager.UnlockNight[i];
+                    unlocks[i].gameObject.SetActive(locked);
+                    hires[i].transform.GetChild(0).gameObject.SetActive(!locked);
+                    Available(hires[i], !locked && !guided && capacity && defenders < 8 && g.gold >= g.Price(i));
+                }
             }
             if (pressed)
             {

@@ -7,6 +7,32 @@ using System.IO;
 public static class TinySwordsAtlas
 {
     const string PathName = "Assets/Resources/TinySwords.png";
+    public static void BakeReinforcements()
+    {
+        const string path = "Assets/Resources/Reinforcements.png";
+        var atlas = new Texture2D(2048, 2048, TextureFormat.RGBA32, false);
+        atlas.SetPixels32(new Color32[2048 * 2048]);
+        var source = new Texture2D(2, 2);
+        int slot = 0;
+        foreach (var sheet in CharacterArt.Reinforcements)
+        {
+            if (!source.LoadImage(File.ReadAllBytes("Logs/ts/" + sheet.file + ".png")))
+                throw new InvalidDataException(sheet.file);
+            for (int row = 0; row < sheet.counts.Length; row++)
+            for (int col = 0; col < sheet.counts[row]; col++, slot++)
+            {
+                if (slot >= 256) throw new InvalidDataException("Reinforcement atlas full");
+                int src = sheet.role == "barrel" ? new[] { 2, 3, 5 }[row] : row;
+                int size = sheet.cell;
+                for (int y = 0; y < 128; y++)
+                for (int x = 0; x < 128; x++)
+                    atlas.SetPixel(slot % 16 * 128 + x, slot / 16 * 128 + y,
+                        source.GetPixel(col * size + x * size / 128, source.height - (src + 1) * size + y * size / 128));
+            }
+        }
+        Save(atlas, path);
+    }
+
     public static void Bake()
     {
         var atlas = new Texture2D(2048, 2048, TextureFormat.RGBA32, false);
@@ -54,9 +80,13 @@ public static class TinySwordsAtlas
                     int size = sheet.cell;
                     Stamp(CharacterArt.Slot(slot++), sheet.file, col * size, row * size, size, size, 128, 128);
                 }
-        File.WriteAllBytes(PathName, atlas.EncodeToPNG());
-        AssetDatabase.ImportAsset(PathName);
-        var importer = (TextureImporter)AssetImporter.GetAtPath(PathName);
+        Save(atlas, PathName);
+    }
+    static void Save(Texture2D atlas, string path)
+    {
+        File.WriteAllBytes(path, atlas.EncodeToPNG());
+        AssetDatabase.ImportAsset(path);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
         importer.textureType = TextureImporterType.Default;
         importer.filterMode = FilterMode.Point;
         importer.mipmapEnabled = false;

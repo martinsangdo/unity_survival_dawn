@@ -46,6 +46,20 @@ namespace Torchlight
                 sprites[name] = Sprite.Create(sheet, new Rect(x, y, 64, 64), Vector2.one * .5f, 64, 0, SpriteMeshType.FullRect);
             }
             Draw("white", string.Join("/", System.Array.ConvertAll(new int[16], _ => new string('w', 16))));
+            // Nine-pixel emblems for the finale bosses, in campaign order.
+            string[] emblems = {
+                "....w..../.w..w..w./.ww.w.ww./..wwwww../....w..../..wwwww../.ww.w.ww./....w..../...www...",
+                "........./...wwww../..ww..ww./.ww...w../.ww....../..www...w/w..wwwww./.wwwwww../.........",
+                "........./..wwwww../.w..w..w./wwwwwwwww/.w..w..w./..w.w.w../...www.../....w..../.........",
+                "....w..../...www.../...www.../..wwwww../.www.www./.www..ww./.wwwwwww./..wwwww../.........",
+                ".ww...ww./..ww.ww../...www.../....w..../...www.../..ww.ww../.ww...ww./w.......w/.........",
+                "....w..../.w..w..w./..w.w.w../...www.../wwwwwwwww/...www.../..w.w.w../.w..w..w./....w....",
+                "..wwwww../.ww...ww./.ww.w.w../..wwww.../....www../.w....ww./.ww...ww./..wwwww../.........",
+                "....w..../....ww.../..w.www../.ww.wwww./.wwwwwww./www..wwww/.ww..www./..wwwww../.........",
+                "....w..../w..www..w/ww.wwwwww/wwwwwwwww/.ww.w.ww./.wwwwwww./........./.wwwwwww./.........",
+                "........./..wwwww../.ww...ww./ww..w..ww/w..www..w/ww..w..ww/.ww...ww./..wwwww../........."
+            };
+            for (int i = 0; i < emblems.Length; i++) Draw("crest" + i, emblems[i]);
             string[] digits = { "75557", "26227", "71747", "71717", "55711", "74717", "74757", "71111", "75757", "75717" };
             for (int i = 0; i < 100; i++)
             {

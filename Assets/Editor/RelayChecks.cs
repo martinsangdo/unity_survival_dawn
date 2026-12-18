@@ -130,6 +130,214 @@ public static class RelayChecks
         Require(button && button.interactable, name);
         button.onClick.Invoke();
     }
+    static void CheckCampaignMap(GameManager g)
+    {
+        int unlocked = g.save.unlocked;
+        g.number = g.save.unlocked = 2;
+        g.Preview();
+        Click("Campaign map");
+        Require(!GameObject.Find("Travel to night 3").GetComponent<UnityEngine.UI.Button>().interactable, "locked destination");
+        Click("Later nights");
+        Require(GameObject.Find("Travel to night 10") && g.number == 2 && g.save.unlocked == 2, "browse without unlocking");
+        Click("Earlier nights");
+        Click("Travel to night 1");
+        Require(g.number == 1 && g.save.unlocked == 2 && g.state == GameManager.State.Prep, "select replay");
+        Click("Campaign map");
+        Click("Back to camp");
+        Require(GameObject.Find("Campaign map") && g.number == 1, "leave campaign map");
+        g.number = g.save.unlocked = g.data.Count;
+        g.Preview();
+        Click("Campaign map");
+        Require(!GameObject.Find("Later nights"), "last campaign page");
+        Click("Travel to night " + g.data.Count);
+        g.number = g.save.unlocked = unlocked;
+        g.Preview();
+        Debug.Log("CAMPAIGN MAP CHECKS PASSED");
+    }
+    static void CheckBosses(GameManager g)
+    {
+        int unlocked = g.save.unlocked, embers = g.save.embers;
+        var names = new System.Collections.Generic.HashSet<string>();
+        var openings = new System.Collections.Generic.HashSet<string>();
+        for (int id = 12; id <= g.data.Count; id += 12)
+        {
+            g.number = id; g.Preview(); g.Begin(); g.perk = 1;
+            g.remaining = 60.25f; g.Tick(.1f);
+            Require(g.Boss == null && g.BossPending, "early boss");
+            g.Tick(.2f);
+            var boss = g.Boss;
+            Require(boss != null && names.Add(boss.Name) && g.Count <= 30, "boss debut " + id);
+            var art = CharacterArt.Boss(id / 12 - 1);
+            var poses = art.side;
+            var renderer = boss.body.GetComponent<SpriteRenderer>();
+            var atlas = poses[0, 0].texture;
+            Require(atlas.name == $"Boss{id / 12:00}" && atlas.width == 1536 && atlas.height == 1536 &&
+                atlas.filterMode == FilterMode.Point && atlas.mipmapCount == 1, "boss import " + id);
+            var cells = new System.Collections.Generic.HashSet<Rect>();
+            foreach (Sprite pose in poses)
+                Require(pose.texture == atlas && cells.Add(pose.rect) && pose.rect.width == 384, "boss cell " + id);
+            Require(cells.Count == 16 && (renderer.sprite == poses[1, 0] ||
+                renderer.sprite == art.vertical[0, 0] || renderer.sprite == art.vertical[1, 0]), "boss movement " + id);
+            cells.Clear();
+            foreach (Sprite pose in art.vertical)
+                Require(pose.texture.filterMode == FilterMode.Point && pose.texture.mipmapCount == 1 &&
+                    cells.Add(pose.rect) && pose.texture != atlas, "directional import " + id);
+            Require(cells.Count == 16, "vertical frames " + id);
+            cells.Clear();
+            foreach (var line in art.death)
+                foreach (var pose in line) Require(pose.texture.filterMode == FilterMode.Point &&
+                    pose.texture.mipmapCount == 1 && cells.Add(pose.rect), "defeat import " + id);
+            Require(cells.Count == 8, "death frames " + id);
+            foreach (var u in g.allies) u.transform.position = Vector2.right * (id == 24 ? 5 : 1);
+            boss.body.Hurt(25);
+            float health = boss.body.hp, fuel = g.fuel;
+            int count = g.Count;
+            boss.Tick(2);
+            boss.body.Tick(.01f);
+            Require(renderer.sprite == poses[3, 0] || renderer.sprite == art.vertical[2, 0] ||
+                renderer.sprite == art.vertical[3, 0], "boss cast pose " + id);
+            Require(boss.Casting && openings.Add(boss.Warning), "opening cast " + id);
+            for (int j = 0; j < 4; j++)
+            {
+                boss.Tick(2);
+                Require(!boss.Casting && g.Count <= 30, "cast resolved " + id);
+                if (j == 0)
+                {
+                    var pawn = g.allies[0];
+                    switch (id)
+                    {
+                        case 12: case 108: Require(g.Count == count + 2, "summons"); break;
+                        case 24: Require(pawn.hp < pawn.MaxHealth, "outer tide"); break;
+                        case 36:
+                            boss.body.Hurt(20);
+                            Require(Mathf.Approximately(health - boss.body.hp, 5), "shell mitigation"); break;
+                        case 48: Require(boss.body.hp > health && pawn.hp < pawn.MaxHealth, "drain"); break;
+                        case 60: Require(boss.Sprint > 0, "charge"); break;
+                        case 72: Require(pawn.slow > 0, "frost"); break;
+                        case 84: Require(boss.body.P == pawn.P, "burrow"); break;
+                        case 96: Require(pawn.hp == pawn.MaxHealth - 12, "meteor"); break;
+                        case 120: Require(g.fuel < fuel, "eclipse"); break;
+                    }
+                }
+                boss.Tick(4);
+                Require(boss.Casting, "cast cycle " + id);
+            }
+            g.remaining = .05f; g.Tick(.1f);
+            g.ads.ShowRewarded_FirstLight();
+            Require(g.state == GameManager.State.Defeat && g.save.unlocked == unlocked &&
+                g.save.embers == embers, "boss survived dawn " + id);
+            boss.body.Hurt(5000);
+            var death = System.Array.Find(Object.FindObjectsByType<Effect>(), fx => fx.sequence == art.death);
+            Require(death && death.GetComponent<SpriteRenderer>().sprite == art.death[0][0], "boss defeat " + id);
+            var recycled = g.enemies.Take();
+            EnemyWaveSpawner.Spawn(recycled, g, 0, Vector2.left);
+            for (int frame = 1; frame < 8; frame++)
+            {
+                death.Tick(g, frame == 1 ? .11f : .1f);
+                Require(death.GetComponent<SpriteRenderer>().sprite == art.death[frame / 4][frame % 4], "death pose " + id);
+            }
+            death.Tick(g, .1f);
+            Require(!death.gameObject.activeSelf, "death completed " + id);
+            recycled.Tick(.01f);
+            Require(recycled.GetComponent<SpriteRenderer>().sprite.texture != atlas, "boss skin cleared");
+            Require(boss.Defeated && !g.IsBoss(recycled) && !boss.Casting, "boss pool reset");
+            // Fresh body near camp to check melee and ranged windups independently of pathfinding.
+            g.SpawnBoss(recycled, Vector2.right * .5f);
+            var close = recycled.GetComponent<SpriteRenderer>();
+            Require(close.sprite == poses[0, 0], "boss idle " + id);
+            recycled.Tick(.01f);
+            Require(close.sprite == poses[2, 0], "boss attack windup " + id);
+            recycled.Tick(id == 24 ? .34f : .22f);
+            Require(close.sprite == poses[2, 2], "boss impact " + id);
+            foreach (var u in g.allies) u.transform.position = Vector2.zero;
+            for (int dir = 0; dir < 2; dir++)
+            {
+                var side = dir == 0 ? Vector2.down : Vector2.up;
+                g.SpawnBoss(recycled, side * 6);
+                recycled.Tick(.01f);
+                Require(close.sprite == art.vertical[dir, 0] && !close.flipX, "north/south walk " + id);
+                recycled.transform.position = side * .5f;
+                recycled.Tick(.01f);
+                Require(close.sprite == art.vertical[dir + 2, 0], "vertical windup " + id);
+                recycled.Tick(id == 24 ? .34f : .22f);
+                Require(close.sprite == art.vertical[dir + 2, 2], "vertical impact " + id);
+                g.Boss.Tick(2);
+                recycled.Tick(.01f);
+                Require(close.sprite == art.vertical[dir + 2, 0], "vertical cast " + id);
+            }
+        }
+        g.number = 12; g.Preview(); g.Begin(); g.perk = 1;
+        while (g.Count < 30) EnemyWaveSpawner.Spawn(g.enemies.Take(), g, 0, Vector2.right * 5);
+        g.remaining = 60; g.Tick(.1f);
+        Require(g.Boss != null && g.Count == 30, "boss at capacity");
+        g.Preview();
+        Debug.Log("BOSS CHECKS PASSED");
+    }
+
+    static void CheckRoster(GameManager g)
+    {
+        var profile = g.save;
+        g.save = new Profile();
+        g.number = 61; g.Preview(); g.Begin();
+        Require(g.Count == 5 && g.allies[0].role == "pawn" && g.allies[1].role == "pawn" &&
+            g.allies[5].role == "archer" && g.allies[6].role == "knight" && g.allies[7].role == "knight", "starting team");
+        g.gold = 200;
+        string[] names = { "Guardian", "Healer", "Ranger" };
+        int[] nights = { 13, 37, 61 };
+        for (int i = 0; i < 3; i++)
+        {
+            g.save.unlocked = nights[i] - 1;
+            g.Hire(i + 3);
+            Require(g.Count == 5 + i, "locked recruit");
+            g.save.unlocked++;
+            Click("Recruit"); Click(names[i]);
+            Require(g.Count == 6 + i && g.allies[8 + i].role == names[i].ToLowerInvariant(), "recruit");
+        }
+        Require(g.gold == 80, "recruit prices");
+        var guard = g.allies[8]; var healer = g.allies[9]; var ranger = g.allies[10];
+        guard.transform.position = healer.transform.position = ranger.transform.position = Vector3.zero;
+        ranger.Hurt(20);
+        Require(guard.hp == 230 && ranger.hp == 70, "guard interception");
+        healer.Tick(.01f); healer.Tick(.3f);
+        Require(ranger.hp == 80, "healer cap");
+        EnemyController Enemy(int type, float x)
+        {
+            var e = g.enemies.Take();
+            EnemyWaveSpawner.Spawn(e, g, type, Vector2.right * x);
+            return e;
+        }
+        var armored = Enemy(4, 5);
+        var behind = Enemy(0, 6);
+        ranger.Tick(.01f); ranger.Tick(.4f);
+        void Arrows()
+        {
+            for (int i = 0; i < 12; i++)
+                foreach (var fx in Object.FindObjectsByType<Effect>()) if (fx.gameObject.activeSelf) fx.Tick(g, .1f);
+        }
+        Arrows();
+        Require(Mathf.Approximately(armored.MaxHealth - armored.hp, 11.4f) && behind.hp < behind.MaxHealth, "pierce and armor");
+        var shaman = Enemy(6, 4);
+        float wounded = behind.hp;
+        shaman.Tick(.01f); shaman.Tick(.3f);
+        Require(behind.hp > wounded, "shaman");
+        foreach (var ally in g.allies) ally.transform.position = Vector3.zero;
+        var marksman = Enemy(3, 3);
+        marksman.Tick(.01f); marksman.Tick(.4f); Arrows();
+        Require(g.allies[0].hp < 45, "enemy shot");
+        float fuel = g.fuel;
+        var barrel = Enemy(5, .5f);
+        barrel.Tick(.01f); barrel.Tick(.55f);
+        Require(!barrel.gameObject.activeSelf && g.fuel < fuel, "barrel blast");
+        var brute = Enemy(7, .5f);
+        float a = healer.hp, b = ranger.hp;
+        brute.Tick(.01f); brute.Tick(.3f);
+        Require(healer.hp < a && ranger.hp < b, "brute area strike");
+        g.Preview(); g.Begin(); g.gold = 400;
+        for (int i = 0; i < 6; i++) g.Hire(3);
+        Require(g.Count == 10 && g.gold == 200, "defender cap");
+        g.save = profile;
+    }
+
     static void CheckActions(GameManager g)
     {
         g.number = 1; g.Preview(); g.Begin();
@@ -155,22 +363,49 @@ public static class RelayChecks
         Require(g.Selected == archer && archer.post == Vector2.left * 2, "dark post rejected during flare");
         g.Tap(archer.P);
         // The inner two units of the map are kept free of trees.
-        g.Tap(Vector2.up * 1.7f);
-        int before = g.wood;
-        Click("Beacon");
-        Require(g.wood == before - g.data.beacon, "ground build");
-        Click("Build"); Click("Beacon");
         var ghost = GameObject.Find("Place beacon").GetComponent<SpriteRenderer>();
         var radius = GameObject.Find("Beacon coverage").GetComponent<SpriteRenderer>();
+        var ground = Vector2.up * 1.7f;
+        int before = g.wood;
+        bool visible = Cursor.visible;
+        for (int i = 0; i < 2; i++)
+        {
+            g.Tap(ground);
+            Require(g.mode == 0 && !ghost.enabled && !radius.enabled && Cursor.visible == visible &&
+                g.wood == before && g.Active(g.lights.items) == 0, "empty ground stays idle");
+        }
+        Click("Build");
+        Require(g.mode == 1 && g.wood == before && !GameObject.Find("Build panel"), "Build starts preview only");
+        g.Tap(ground);
+        Require(g.mode == 0 && g.wood == before - g.data.beacon, "explicit beacon placement");
+        Click("Build");
         int stockBefore = g.wood;
+        bool cursorBefore = Cursor.visible;
+        try
+        {
+            g.hud.PreviewBeacon(Vector2.down * 1.5f, true);
+            Require(ghost.enabled && radius.enabled, "build preview before recruit");
+            Click("Recruit");
+            Require(GameObject.Find("Recruit panel") && g.mode == 0 && !ghost.enabled && !radius.enabled &&
+                Cursor.visible == cursorBefore, "recruit restores normal cursor");
+            // A late pointer update must not reclaim the cursor after switching tools.
+            g.hud.PreviewBeacon(Vector2.right * 1.5f, true);
+            Require(!ghost.enabled && !radius.enabled && Cursor.visible == cursorBefore, "recruit rejects beacon preview");
+            g.Tap(Vector2.down * 1.5f);
+            Require(!GameObject.Find("Recruit panel") && g.wood == stockBefore && !ghost.enabled, "dismiss recruit safely");
+        }
+        finally { Cursor.visible = cursorBefore; }
+        Click("Build");
         g.hud.PreviewBeacon(Vector2.zero, false);
         Require(ghost.enabled && !g.CanPlaceBeacon(Vector2.zero) && radius.color.r > radius.color.g, "blocked preview");
         g.Tap(Vector2.zero);
         Require(g.wood == stockBefore && g.mode == 1, "blocked spot does not charge");
-        g.hud.CancelPlacement();
+        Click("Build");
         Require(!ghost.enabled && !radius.enabled && g.mode == 0, "cancel placement");
-        Click("Build"); Click("Beacon");
         var point = Vector2.down * 1.5f;
+        g.Tap(point);
+        Require(!ghost.enabled && !radius.enabled && g.mode == 0 && g.wood == stockBefore, "ground after cancel");
+        Click("Build");
         g.hud.PreviewBeacon(point, false);
         Require((Vector2)ghost.transform.position == point && radius.color.g > radius.color.r &&
             Mathf.Approximately(radius.transform.localScale.x, 2 * g.BeaconRadius), "valid cursor");
@@ -178,6 +413,11 @@ public static class RelayChecks
         Require(!ghost.enabled && !radius.enabled && g.mode == 0 && g.wood == stockBefore - g.data.beacon, "placed once");
         Require(g.Active(g.lights.items) == 2, "toolbar build");
         var beacon = g.lights.items[0];
+        float beaconHealth = beacon.hp;
+        g.fuel = 50;
+        stock = g.wood;
+        Click("Refuel");
+        Require(g.fuel > 50 && g.wood == stock - g.data.refuel && beacon.hp == beaconHealth, "refuel targets camp");
         beacon.transform.position = Vector2.right * 9;
         g.Tap(archer.P); g.Tap(Vector2.right * 9);
         for (int j = 0; j < 65; j++) archer.Tick(.1f);
@@ -186,6 +426,39 @@ public static class RelayChecks
         Require(g.fire.Contains(archer.post), "archer fallback");
         g.Preview();
         Debug.Log("ACTION CHECKS PASSED");
+    }
+    static void CheckWorkerOrders(GameManager g)
+    {
+        g.number = 1; g.Preview(); g.Begin();
+        var first = (PawnGatherer)g.allies[0];
+        var second = (PawnGatherer)g.allies[1];
+        var a = g.ClosestTree(Vector2.up * 3, true);
+        first.transform.position = a.transform.position;
+        second.transform.position = Vector2.zero;
+        g.Tap(a.transform.position);
+        g.Tap(a.transform.position);
+        Require(first.order == a && !second.order, "one pending order per tree");
+        var b = g.ClosestTree(first.P);
+        Require(b && b != a, "another lit tree available");
+        second.transform.position = first.P + (first.P - (Vector2)b.transform.position).normalized * .25f;
+        g.Tap(b.transform.position);
+        Require(first.order == a && second.order == b, "idle worker takes second tree");
+        first.Tick(.1f);
+        second.Tick(.1f);
+        float halfChop = 1.51f / (1 + g.Level(1) * g.data.chopBonus);
+        first.Tick(halfChop);
+        g.Tap(a.transform.position);
+        Require(first.tree == a && second.tree == b, "keep separate chops");
+        first.Tick(halfChop);
+        Require(first.cargo > 0 && !a.enabled, "retap preserves chopping progress");
+        int wood = g.wood, cargo = first.cargo;
+        for (int i = 0; i < 100 && (first.cargo > 0 || b.enabled || second.cargo > 0); i++)
+        {
+            if (first.cargo > 0) first.Tick(.2f);
+            second.Tick(.2f);
+        }
+        Require(!b.enabled && g.wood == wood + 2 * cargo, "both workers deliver once");
+        Debug.Log("WORKER ORDER CHECKS PASSED");
     }
     static void CheckGuidance(GameManager g)
     {
@@ -238,7 +511,7 @@ public static class RelayChecks
             {
                 g.Begin();
                 var camera = Camera.main;
-                var rt = new RenderTexture(540, 960, 24);
+                var rt = new RenderTexture(960, 540, 24);
                 camera.targetTexture = rt;
                 foreach (var c in Object.FindObjectsByType<Canvas>())
                 {
@@ -250,7 +523,7 @@ public static class RelayChecks
                 if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-relayMotion") >= 0)
                 {
                     System.IO.Directory.CreateDirectory("Logs/Motion");
-                    var shot = new Texture2D(540, 960, TextureFormat.RGB24, false);
+                    var shot = new Texture2D(960, 540, TextureFormat.RGB24, false);
                     for (int f = 0; f < 144; f++)
                     {
                         if (f == 22 || f == 46 || f == 72)
@@ -264,7 +537,7 @@ public static class RelayChecks
                         Canvas.ForceUpdateCanvases();
                         camera.Render();
                         RenderTexture.active = rt;
-                        shot.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
+                        shot.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
                         System.IO.File.WriteAllBytes($"Logs/Motion/{f:000}.png", shot.EncodeToPNG());
                     }
                     EditorApplication.Exit(0); return;
@@ -275,16 +548,33 @@ public static class RelayChecks
                     {
                         g.hud.SendMessage("LateUpdate"); Canvas.ForceUpdateCanvases(); camera.Render();
                         RenderTexture.active = rt;
-                        var frame = new Texture2D(540, 960);
-                        frame.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
+                        var frame = new Texture2D(960, 540);
+                        frame.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
                         System.IO.File.WriteAllBytes("Logs/" + id + ".png", frame.EncodeToPNG());
+                    }
+                    if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-bossPreview") >= 0)
+                    {
+                        g.number = 96; g.Preview(); g.Begin(); g.perk = 1;
+                        g.remaining = 60; g.Tick(.1f);
+                        g.Boss.body.transform.position = Vector2.right * 3;
+                        g.Boss.body.Tick(2);
+                        g.Boss.body.Tick(.65f);
+                        g.hud.SendMessage("FitActions"); Capture("boss");
+                        EditorApplication.Exit(0); return;
+                    }
+                    if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-rosterPreview") >= 0)
+                    {
+                        g.hud.SendMessage("FitActions");
+                        Click("Recruit"); Capture("lockedRoster"); Click("Recruit");
+                        g.save.unlocked = 61; g.gold = 130;
+                        Click("Recruit"); Capture("fullRoster");
+                        EditorApplication.Exit(0); return;
                     }
                     g.hud.SendMessage("FitActions"); g.Preview(); Capture("hub");
                     g.Begin(); Capture("main"); Click("Recruit"); Capture("recruit");
                     Click("Recruit"); Click("Backpack"); Capture("pack"); Click("Settings"); Click("Labels"); Click("Close"); Capture("icons");
                     Click("Backpack"); Click("Settings"); Click("Labels"); Click("Close");
-                    g.Tap(Vector2.up * 1.7f); Capture("build");
-                    g.hud.CloseTray(); Click("Build"); Click("Beacon");
+                    Click("Build"); Capture("build");
                     g.hud.PreviewBeacon(Vector2.right * 1.6f, false); Capture("cursor");
                     g.hud.PreviewBeacon(Vector2.zero, false); Capture("blocked"); g.hud.CancelPlacement();
                     g.Preview(); g.StartGuide(); g.Guide.Next(); Capture("tree");
@@ -296,21 +586,63 @@ public static class RelayChecks
                 }
                 camera.Render();
                 RenderTexture.active = rt;
-                var tex = new Texture2D(540, 960);
-                tex.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
-                System.IO.File.WriteAllBytes("Logs/portrait.png", tex.EncodeToPNG());
+                var tex = new Texture2D(960, 540);
+                tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+                System.IO.File.WriteAllBytes("Logs/landscape.png", tex.EncodeToPNG());
                 EditorApplication.Exit(0);
                 return;
             }
+            CheckCampaignMap(g);
+            CheckBosses(g);
+            CheckRoster(g);
             CheckActions(g);
+            CheckWorkerOrders(g);
             CheckGuidance(g);
             CheckAnimations(g);
             Random.InitState(2026);
-            for (int i = 60; i > 0; i--)
+            var defaults = ScriptableObject.CreateInstance<NightData>();
+            defaults.Generate();
+            Require(g.data.Count == defaults.Count, "campaign length");
+            var titles = new System.Collections.Generic.HashSet<string>();
+            var layouts = new System.Collections.Generic.HashSet<string>();
+            for (int i = g.data.Count; i > 0; i--)
             {
                 g.number = i; g.Preview(); g.Begin();
                 Require(g.Count == 5 && g.remaining >= 120, "setup");
-                if (g.night.river || g.night.cliffs) CheckTerrain(g);
+                CheckTerrain(g);
+                Require(titles.Add(g.Plan.title), "duplicate title " + i);
+                var expected = defaults.nights[i - 1];
+                Require(g.night.seconds == expected.seconds && g.night.terrain == expected.terrain &&
+                    g.night.biome == expected.biome && g.night.finale == expected.finale, "campaign " + i);
+                if (g.night.terrain != NightData.Terrain.Original)
+                {
+                    var mask = new System.Text.StringBuilder();
+                    for (int y = -20; y < 20; y++)
+                        for (int x = -20; x < 20; x++)
+                            mask.Append(g.board.Open(new Vector2(x, y)) ? '.' : '#');
+                    Require(layouts.Add(mask.ToString()), "duplicate terrain " + i);
+                    Require(mask.ToString().Contains("#"), "empty terrain " + i);
+                }
+                int edge = g.night.size / 2 - 1;
+                var spawner = new EnemyWaveSpawner();
+                spawner.Reset();
+                for (int cycle = 0; cycle <= g.Plan.waves.Length; cycle++)
+                {
+                    string wave = g.Plan.waves[cycle % g.Plan.waves.Length];
+                    spawner.Tick(g, cycle == 0 ? 6 : g.night.interval);
+                    Require(g.Count == 5 + g.night.burst, "burst " + i);
+                    for (int k = 0; k < g.night.burst; k++)
+                    {
+                        var member = g.enemies.items[k];
+                        int highest = i >= 85 ? 7 : i >= 73 ? 6 : i >= 49 ? 5 : i >= 25 ? 4 : i >= 13 ? 3 : 0;
+                        Require(member.type <= highest, "early enemy " + i);
+                        if (cycle == 0 && k == 0) Require(member.type == highest, "debut " + i);
+                        Vector2 spawn = member.transform.position;
+                        Vector2 direction = NightPlan.Direction(wave[k % wave.Length]);
+                        Require(g.board.Open(spawn) && Vector2.Dot(spawn, direction) == edge, "spawn " + i);
+                    }
+                    g.enemies.Clear();
+                }
                 for (int j = 0; j < 80; j++) g.Tick(.1f);
                 Require(g.Count > 5, "wave");
             }
@@ -318,7 +650,7 @@ public static class RelayChecks
             int w = g.wood;
             g.ads.ShowRewarded_RescueCaravan(); g.ads.ShowRewarded_RescueCaravan();
             Require(g.wood == w + 50, "caravan");
-            g.mode = 1; g.Tap(Vector2.right * 1.5f);
+            Click("Build"); g.Tap(Vector2.right * 1.5f);
             Require(g.Active(g.lights.items) == 1 && g.wood == w + 32, "beacon");
             g.Hire(0); Require(g.allies[2].gameObject.activeSelf, "pawn");
             g.remaining = 60; g.Tick(.1f); Require(g.choosing, "midnight"); g.Pick(0);
@@ -328,8 +660,23 @@ public static class RelayChecks
             Require(g.save.unlocked == 2 && g.save.embers == 20, "victory");
             g.Preview(); g.Upgrade(0);
             Require(JsonUtility.FromJson<Profile>(PlayerPrefs.GetString("relay.test")).levels[0] == 1, "save");
-            foreach (int id in new[] { 1, 12, 24, 36, 48, 60 })
+            var previous = g.save;
+            g.save = JsonUtility.FromJson<Profile>("{\"unlocked\":60,\"gold\":37,\"embers\":42,\"levels\":[1,2,3,4,5,2]}");
+            foreach (int boundary in new[] { 60, g.data.Count })
             {
+                g.number = boundary; g.Preview(); g.Begin();
+                g.perk = 1; g.remaining = 60; g.Tick(.1f);
+                g.Boss.body.Hurt(2000);
+                Require(g.Running && !g.BossPending, "boss kill still requires dawn");
+                g.remaining = .05f; g.Tick(.1f);
+                var saved = JsonUtility.FromJson<Profile>(PlayerPrefs.GetString("relay.test"));
+                Require(saved.unlocked == Mathf.Min(boundary + 1, g.data.Count) && saved.gold == (boundary == 60 ? 39 : 41) &&
+                    saved.levels[4] == 5 && saved.embers == g.save.embers, "save boundary " + boundary);
+            }
+            g.save = previous;
+            for (int id = 1; id <= g.data.Count; id++)
+            {
+                if (id != 1 && !g.data.nights[id - 1].finale) continue;
                 g.number = id; g.Preview(); g.Begin();
                 for (int j = 0; j < 2200 && g.state == GameManager.State.Playing; j++)
                 {
@@ -342,6 +689,23 @@ public static class RelayChecks
                 }
                 Debug.Log($"Simulated night {id} ended in {g.state}");
                 Require(g.state == GameManager.State.Victory || (id != 1 && g.state == GameManager.State.Defeat), "full run");
+            }
+            foreach (int id in new[] { 108, 120 })
+            {
+                g.save = new Profile { unlocked = id, gold = 150, levels = new[] { 3, 3, 3, 3, 3, 3 } };
+                g.number = id; g.Preview(); g.Begin();
+                g.Hire(3); g.Hire(4); g.Hire(5); g.Hire(5);
+                for (int j = 0; j < 2200 && g.state == GameManager.State.Playing; j++)
+                {
+                    if (g.choosing) g.Pick(0);
+                    if (g.fuel < 75) g.Refuel();
+                    if (g.wood < 10) g.ads.ShowRewarded_RescueCaravan();
+                    if (g.gold >= 45) g.Hire(5);
+                    g.Tick(.1f);
+                    Require(g.Count <= 30, "mixed unit limit");
+                }
+                Debug.Log($"Simulated night {id} mixed team ended in {g.state}");
+                Require(g.state == GameManager.State.Victory && g.Boss.Defeated, "mixed finale " + id);
             }
             Debug.Log("RELAY CHECKS PASSED"); EditorApplication.Exit(0);
         }

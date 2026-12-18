@@ -34,19 +34,23 @@ namespace Torchlight
                 t.colliderType = Tile.ColliderType.Grid;
             }
         }
-        public void Generate(NightData.Night n)
+        public void Generate(NightData.Night n, NightPlan plan)
         {
             size = n.size;
-            upperRoad = Random.Range(2, 6);
-            lowerRoad = -Random.Range(2, 6);
+            upperRoad = plan.upper;
+            lowerRoad = plan.lower;
             float westPhase = Random.Range(0f, 6.28f), eastPhase = Random.Range(0f, 6.28f);
             int westHeight = Random.Range(10, 16), eastHeight = Random.Range(10, 16);
             bool westUpper = Random.value < .5f;
             System.Array.Clear(blockedRows, 0, blockedRows.Length);
             int northTrail = Random.Range(-4, 5), southTrail = Random.Range(-4, 5);
             ground.ClearAllTiles(); blocks.ClearAllTiles();
+            var art = n.terrain == NightData.Terrain.Original ? null : ExpansionTerrain.Tiles(n.terrain);
             for (int i = 0; i < tiles.Length; i++)
-                tiles[i].color = i < 2 && n.visibility < 1 ? new Color(.65f, .8f, .92f) : Color.white;
+            {
+                tiles[i].sprite = art == null ? Art.Get("tile" + i) : art[i];
+                tiles[i].color = art == null && i < 2 && n.visibility < 1 ? new Color(.65f, .8f, .92f) : Color.white;
+            }
             for (int j = 0; j < size; j++)
             {
                 int y = j - size / 2;
@@ -63,7 +67,30 @@ namespace Torchlight
                     bool barrier = distance <= band.width && distance > band.island;
                     int id = gap ? 3 : x == trail ? 2 : (Random.Range(0, 10) < 8 ? 0 : 1);
                     if (n.river && barrier) id = gap ? 5 : 4;
-                    if (n.cliffs && barrier && !gap) id = 6;
+                    if (art == null && n.cliffs && barrier && !gap) id = 6;
+                    // Leave the central trail, both cross roads and the perimeter open.
+                    // Offset the two banks so each approach has its own cover.
+                    if (art != null) id = ExpansionTerrain.TileId(n.terrain, x, y, plan, id);
+                    else if (!n.river && !n.cliffs && !gap && Mathf.Abs(x) >= 6 && Mathf.Abs(x) <= 13)
+                    {
+                        int gate = x < 0 ? upperRoad : lowerRoad;
+                        int offset = Mathf.Abs(x) - 9;
+                        if (n.visibility < 1)
+                        {
+                            int dy = (Mathf.Abs(y - gate) % 10) - 5;
+                            if (offset * offset + dy * dy <= 10) id = 4;
+                        }
+                        else if (n.towers)
+                        {
+                            if (Mathf.Abs(y) <= 13 && (Mathf.Abs(offset) <= 1 ||
+                                (Mathf.Abs(y) == 13 && offset > 0))) id = 6;
+                        }
+                        else if (plan != NightPlan.For(1))
+                        {
+                            int dy = y + gate;
+                            if (offset * offset + dy * dy <= 8) id = 6;
+                        }
+                    }
                     bool solid = wall[i + j * 40] = id == 4 || id == 6;
                     if (solid) blockedRows[j] |= 1UL << i;
                     var map = solid ? blocks : ground;

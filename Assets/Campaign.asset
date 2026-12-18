@@ -51,9 +51,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Whispering Woods
-    size: 35
+    finale: 1
+  - biome: Bamboo Grove
+    terrain: 6
+    size: 40
     seconds: 124
     types: 1
     trees: 120
@@ -65,8 +66,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Bamboo Grove
+    terrain: 6
+    size: 40
     seconds: 126
     types: 1
     trees: 120
@@ -78,8 +80,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Bamboo Grove
+    terrain: 6
+    size: 40
     seconds: 127
     types: 1
     trees: 120
@@ -90,9 +93,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Whispering Woods
-    size: 35
+    finale: 1
+  - biome: Crystal Caves
+    terrain: 7
+    size: 40
     seconds: 129
     types: 1
     trees: 120
@@ -104,8 +108,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Crystal Caves
+    terrain: 7
+    size: 40
     seconds: 130
     types: 1
     trees: 120
@@ -117,8 +122,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Crystal Caves
+    terrain: 7
+    size: 40
     seconds: 132
     types: 1
     trees: 120
@@ -129,9 +135,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Whispering Woods
-    size: 35
+    finale: 1
+  - biome: Mistfall Creek
+    terrain: 8
+    size: 40
     seconds: 133
     types: 1
     trees: 120
@@ -143,8 +150,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Mistfall Creek
+    terrain: 8
+    size: 40
     seconds: 135
     types: 1
     trees: 120
@@ -156,8 +164,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Whispering Woods
-    size: 35
+  - biome: Mistfall Creek
+    terrain: 8
+    size: 40
     seconds: 136
     types: 1
     trees: 120
@@ -207,9 +216,10 @@ MonoBehaviour:
     river: 1
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: River Crossing
-    size: 35
+    finale: 1
+  - biome: Pirate Coast
+    terrain: 9
+    size: 40
     seconds: 142
     types: 2
     trees: 108
@@ -217,12 +227,13 @@ MonoBehaviour:
     interval: 13.35
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Pirate Coast
+    terrain: 9
+    size: 40
     seconds: 144
     types: 2
     trees: 108
@@ -230,12 +241,13 @@ MonoBehaviour:
     interval: 13.24
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Pirate Coast
+    terrain: 9
+    size: 40
     seconds: 145
     types: 2
     trees: 108
@@ -243,12 +255,13 @@ MonoBehaviour:
     interval: 13.13
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: River Crossing
-    size: 35
+    finale: 1
+  - biome: Otterbank Bluffs
+    terrain: 10
+    size: 40
     seconds: 147
     types: 2
     trees: 108
@@ -256,12 +269,13 @@ MonoBehaviour:
     interval: 13.02
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Otterbank Bluffs
+    terrain: 10
+    size: 40
     seconds: 148
     types: 2
     trees: 108
@@ -269,12 +283,13 @@ MonoBehaviour:
     interval: 12.91
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Otterbank Bluffs
+    terrain: 10
+    size: 40
     seconds: 150
     types: 2
     trees: 108
@@ -282,12 +297,13 @@ MonoBehaviour:
     interval: 12.8
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: River Crossing
-    size: 35
+    finale: 1
+  - biome: Prospector's Bend
+    terrain: 11
+    size: 40
     seconds: 152
     types: 2
     trees: 108
@@ -295,12 +311,13 @@ MonoBehaviour:
     interval: 12.69
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Prospector's Bend
+    terrain: 11
+    size: 40
     seconds: 153
     types: 2
     trees: 108
@@ -308,12 +325,13 @@ MonoBehaviour:
     interval: 12.58
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: River Crossing
-    size: 35
+  - biome: Prospector's Bend
+    terrain: 11
+    size: 40
     seconds: 155
     types: 2
     trees: 108
@@ -321,7 +339,7 @@ MonoBehaviour:
     interval: 12.47
     wind: 1
     visibility: 1
-    river: 1
+    river: 0
     cliffs: 0
     towers: 0
     finale: 1
@@ -363,9 +381,10 @@ MonoBehaviour:
     river: 0
     cliffs: 1
     towers: 0
-    finale: 0
-  - biome: Gold Hollows
-    size: 35
+    finale: 1
+  - biome: Lantern Mine
+    terrain: 12
+    size: 40
     seconds: 161
     types: 3
     trees: 96
@@ -377,8 +396,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Lantern Mine
+    terrain: 12
+    size: 40
     seconds: 162
     types: 3
     trees: 96
@@ -390,8 +410,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Lantern Mine
+    terrain: 12
+    size: 40
     seconds: 164
     types: 3
     trees: 96
@@ -402,9 +423,10 @@ MonoBehaviour:
     river: 0
     cliffs: 1
     towers: 0
-    finale: 0
-  - biome: Gold Hollows
-    size: 35
+    finale: 1
+  - biome: Copperdeep Caverns
+    terrain: 13
+    size: 40
     seconds: 165
     types: 3
     trees: 96
@@ -416,8 +438,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Copperdeep Caverns
+    terrain: 13
+    size: 40
     seconds: 167
     types: 3
     trees: 96
@@ -429,8 +452,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Copperdeep Caverns
+    terrain: 13
+    size: 40
     seconds: 168
     types: 3
     trees: 96
@@ -441,9 +465,10 @@ MonoBehaviour:
     river: 0
     cliffs: 1
     towers: 0
-    finale: 0
-  - biome: Gold Hollows
-    size: 35
+    finale: 1
+  - biome: Drowned Quarry
+    terrain: 14
+    size: 40
     seconds: 170
     types: 3
     trees: 96
@@ -455,8 +480,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Drowned Quarry
+    terrain: 14
+    size: 40
     seconds: 171
     types: 3
     trees: 96
@@ -468,8 +494,9 @@ MonoBehaviour:
     cliffs: 1
     towers: 0
     finale: 0
-  - biome: Gold Hollows
-    size: 35
+  - biome: Drowned Quarry
+    terrain: 14
+    size: 40
     seconds: 173
     types: 3
     trees: 96
@@ -519,9 +546,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+    finale: 1
+  - biome: Haunted Cemetery
+    terrain: 15
+    size: 40
     seconds: 179
     types: 3
     trees: 84
@@ -533,8 +561,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Haunted Cemetery
+    terrain: 15
+    size: 40
     seconds: 181
     types: 3
     trees: 84
@@ -546,8 +575,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Haunted Cemetery
+    terrain: 15
+    size: 40
     seconds: 182
     types: 3
     trees: 84
@@ -558,9 +588,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+    finale: 1
+  - biome: Witchlight Bog
+    terrain: 16
+    size: 40
     seconds: 184
     types: 3
     trees: 84
@@ -572,8 +603,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Witchlight Bog
+    terrain: 16
+    size: 40
     seconds: 185
     types: 3
     trees: 84
@@ -585,8 +617,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Witchlight Bog
+    terrain: 16
+    size: 40
     seconds: 187
     types: 3
     trees: 84
@@ -597,9 +630,10 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 0
-    finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+    finale: 1
+  - biome: Skullgate Pass
+    terrain: 17
+    size: 40
     seconds: 188
     types: 3
     trees: 84
@@ -611,8 +645,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Skullgate Pass
+    terrain: 17
+    size: 40
     seconds: 190
     types: 3
     trees: 84
@@ -624,8 +659,9 @@ MonoBehaviour:
     cliffs: 0
     towers: 0
     finale: 0
-  - biome: Marsh of Shadows
-    size: 35
+  - biome: Skullgate Pass
+    terrain: 17
+    size: 40
     seconds: 191
     types: 3
     trees: 84
@@ -675,8 +711,9 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 1
-    finale: 0
-  - biome: Goblin Stronghold
+    finale: 1
+  - biome: Ironwatch Keep
+    terrain: 18
     size: 40
     seconds: 197
     types: 3
@@ -689,7 +726,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Ironwatch Keep
+    terrain: 18
     size: 40
     seconds: 199
     types: 3
@@ -702,7 +740,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Ironwatch Keep
+    terrain: 18
     size: 40
     seconds: 200
     types: 3
@@ -714,8 +753,9 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 1
-    finale: 0
-  - biome: Goblin Stronghold
+    finale: 1
+  - biome: Howling Ridge
+    terrain: 19
     size: 40
     seconds: 202
     types: 3
@@ -728,7 +768,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Howling Ridge
+    terrain: 19
     size: 40
     seconds: 203
     types: 3
@@ -741,7 +782,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Howling Ridge
+    terrain: 19
     size: 40
     seconds: 205
     types: 3
@@ -753,8 +795,9 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 1
-    finale: 0
-  - biome: Goblin Stronghold
+    finale: 1
+  - biome: Frostpine Vale
+    terrain: 20
     size: 40
     seconds: 206
     types: 3
@@ -767,7 +810,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Frostpine Vale
+    terrain: 20
     size: 40
     seconds: 208
     types: 3
@@ -780,7 +824,8 @@ MonoBehaviour:
     cliffs: 0
     towers: 1
     finale: 0
-  - biome: Goblin Stronghold
+  - biome: Frostpine Vale
+    terrain: 20
     size: 40
     seconds: 210
     types: 3
@@ -792,6 +837,846 @@ MonoBehaviour:
     river: 0
     cliffs: 0
     towers: 1
+    finale: 1
+  - biome: Frozen Highlands
+    terrain: 1
+    size: 40
+    seconds: 180
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 9.0
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Frozen Highlands
+    terrain: 1
+    size: 40
+    seconds: 182
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.92
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Frozen Highlands
+    terrain: 1
+    size: 40
+    seconds: 185
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.84
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Shattered Glacier
+    terrain: 21
+    size: 40
+    seconds: 188
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.76
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Shattered Glacier
+    terrain: 21
+    size: 40
+    seconds: 190
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.68
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Shattered Glacier
+    terrain: 21
+    size: 40
+    seconds: 193
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.6
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Saltwind Canyon
+    terrain: 22
+    size: 40
+    seconds: 196
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.52
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Saltwind Canyon
+    terrain: 22
+    size: 40
+    seconds: 199
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.44
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Saltwind Canyon
+    terrain: 22
+    size: 40
+    seconds: 201
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.36
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Sunbleached Flats
+    terrain: 23
+    size: 40
+    seconds: 204
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.28
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Sunbleached Flats
+    terrain: 23
+    size: 40
+    seconds: 207
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.2
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Sunbleached Flats
+    terrain: 23
+    size: 40
+    seconds: 210
+    types: 3
+    trees: 84
+    burst: 4
+    interval: 8.12
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Scorched Desert
+    terrain: 2
+    size: 40
+    seconds: 180
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.85
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Scorched Desert
+    terrain: 2
+    size: 40
+    seconds: 182
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.77
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Scorched Desert
+    terrain: 2
+    size: 40
+    seconds: 185
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.69
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Mirage Basin
+    terrain: 24
+    size: 40
+    seconds: 188
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.61
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Mirage Basin
+    terrain: 24
+    size: 40
+    seconds: 190
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.53
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Mirage Basin
+    terrain: 24
+    size: 40
+    seconds: 193
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.45
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Blackglass Dunes
+    terrain: 25
+    size: 40
+    seconds: 196
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.37
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Blackglass Dunes
+    terrain: 25
+    size: 40
+    seconds: 199
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.29
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Blackglass Dunes
+    terrain: 25
+    size: 40
+    seconds: 201
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.21
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Cinder Gorge
+    terrain: 26
+    size: 40
+    seconds: 204
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.13
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Cinder Gorge
+    terrain: 26
+    size: 40
+    seconds: 207
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 8.05
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Cinder Gorge
+    terrain: 26
+    size: 40
+    seconds: 210
+    types: 3
+    trees: 72
+    burst: 4
+    interval: 7.97
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Volcanic Rift
+    terrain: 3
+    size: 40
+    seconds: 180
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.7
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Volcanic Rift
+    terrain: 3
+    size: 40
+    seconds: 182
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.62
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Volcanic Rift
+    terrain: 3
+    size: 40
+    seconds: 185
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.54
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Ashfall Crater
+    terrain: 27
+    size: 40
+    seconds: 188
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.46
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Ashfall Crater
+    terrain: 27
+    size: 40
+    seconds: 190
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.38
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Ashfall Crater
+    terrain: 27
+    size: 40
+    seconds: 193
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.3
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Emberstone Bridge
+    terrain: 28
+    size: 40
+    seconds: 196
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.22
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Emberstone Bridge
+    terrain: 28
+    size: 40
+    seconds: 199
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.14
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Emberstone Bridge
+    terrain: 28
+    size: 40
+    seconds: 201
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 8.06
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Fallen Ramparts
+    terrain: 29
+    size: 40
+    seconds: 204
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 7.98
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Fallen Ramparts
+    terrain: 29
+    size: 40
+    seconds: 207
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 7.9
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Fallen Ramparts
+    terrain: 29
+    size: 40
+    seconds: 210
+    types: 3
+    trees: 80
+    burst: 4
+    interval: 7.82
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Forgotten Kingdom
+    terrain: 4
+    size: 40
+    seconds: 180
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.55
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Forgotten Kingdom
+    terrain: 4
+    size: 40
+    seconds: 182
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.47
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Forgotten Kingdom
+    terrain: 4
+    size: 40
+    seconds: 185
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.39
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Hollow Cathedral
+    terrain: 30
+    size: 40
+    seconds: 188
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.31
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Hollow Cathedral
+    terrain: 30
+    size: 40
+    seconds: 190
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.23
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Hollow Cathedral
+    terrain: 30
+    size: 40
+    seconds: 193
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.15
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Crownless Court
+    terrain: 31
+    size: 40
+    seconds: 196
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 8.07
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Crownless Court
+    terrain: 31
+    size: 40
+    seconds: 199
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 7.99
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Crownless Court
+    terrain: 31
+    size: 40
+    seconds: 201
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 7.91
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Tomb of Kings
+    terrain: 32
+    size: 40
+    seconds: 204
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 7.83
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Tomb of Kings
+    terrain: 32
+    size: 40
+    seconds: 207
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 7.75
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Tomb of Kings
+    terrain: 32
+    size: 40
+    seconds: 210
+    types: 3
+    trees: 88
+    burst: 4
+    interval: 7.67
+    wind: 1
+    visibility: 1
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Floating Islands
+    terrain: 33
+    size: 40
+    seconds: 180
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.4
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Floating Islands
+    terrain: 33
+    size: 40
+    seconds: 182
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.32
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Floating Islands
+    terrain: 33
+    size: 40
+    seconds: 185
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.24
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Moonless Abyss
+    terrain: 34
+    size: 40
+    seconds: 188
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.16
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Moonless Abyss
+    terrain: 34
+    size: 40
+    seconds: 190
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.08
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Moonless Abyss
+    terrain: 34
+    size: 40
+    seconds: 193
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 8.0
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: The Last Lantern
+    terrain: 35
+    size: 40
+    seconds: 196
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.92
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: The Last Lantern
+    terrain: 35
+    size: 40
+    seconds: 199
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.84
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: The Last Lantern
+    terrain: 35
+    size: 40
+    seconds: 201
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.76
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 1
+  - biome: Eternal Darkness
+    terrain: 5
+    size: 40
+    seconds: 204
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.68
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Eternal Darkness
+    terrain: 5
+    size: 40
+    seconds: 207
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.6
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
+    finale: 0
+  - biome: Eternal Darkness
+    terrain: 5
+    size: 40
+    seconds: 210
+    types: 3
+    trees: 76
+    burst: 4
+    interval: 7.52
+    wind: 1
+    visibility: 0.75
+    river: 0
+    cliffs: 0
+    towers: 0
     finale: 1
   refuel: 10
   beacon: 18
