@@ -1,5 +1,9 @@
 # Torchlight Relay artwork and release review
 
+## Audio
+
+All 25 WAV files in [the audio folder](Assets/Resources/Audio) are synthesized by [Tools/game_audio.py](Tools/game_audio.py). The source contains the notes, rhythms and instrument envelopes for *Hearthward*, its two accompaniment layers and the result themes. Oscillators, pitch sweeps and seeded filtered noise produce the ambience and gameplay effects. No external recordings, sample packs, soundfonts, MIDI files or existing song arrangements were used. An exhaustive melody similarity or legal clearance review has not been performed.
+
 ## Boss art
 
 The first 30 sheets (Boss01–Boss10, including Vertical and Death) in `Assets/Resources/Bosses` are project-specific OpenAI image generations packed into transparent sprite sheets. No boss sheet was taken from a third-party boss pack. The original ten side-view sheets used the project's Tiny Swords warrior preview as a visual style reference. The vertical and defeat generations referenced those ten boss sheets. The project also uses code-drawn boss emblems. See [boss sheet hashes](BossArt.sha256) for the exact files covered by this review.

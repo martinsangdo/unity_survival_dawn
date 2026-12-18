@@ -57,6 +57,8 @@ namespace Torchlight
                 return;
             }
             if (!Strike(goal - P, brute ? 2 : 1.4f)) return;
+            if (type == 2 || barrel) g.audioPlayer.Play(Cue.Explosion);
+            else if (!UsesBow || !victim) g.audioPlayer.Play(Cue.Sword);
             float multiplier = g.perk == 3 ? .5f : 1;
             if (brute)
             {

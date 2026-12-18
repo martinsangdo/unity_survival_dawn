@@ -62,6 +62,7 @@ namespace Torchlight
             button.colors = colors;
             button.onClick.AddListener(() =>
             {
+                g.audioPlayer.Play(Cue.Click);
                 if (pressed) pressed.localScale = Vector3.one;
                 pressed = rect; clickTime = Time.unscaledTime; action();
             });
@@ -195,10 +196,45 @@ namespace Torchlight
             Row(inventory, Gear, "Settings", .09f, () => PageOnly(settings));
             Caption(help, "Keep the fire lit until 00:00.\nRefuel camp spends " + g.data.refuel + " wood.\nOnly the campfire uses fuel.\nTap a tree to send a pawn.\nTap Build to place a beacon.\n\nTap a defender, then a position.\nArchers and Rangers need light.\nGuardians absorb nearby damage.\nHealers restore nearby allies.\nRanger arrows pierce enemies.\nTap an enemy to focus attacks.\nDrag to pan. Pinch to zoom.", .06f, .21f, .88f, .63f, 26, Ink);
             Row(help, Bag, "Back", .06f, () => PageOnly(inventory));
-            labelsOption = Row(settings, Hammer, "Labels", .57f, () => { labels = !labels; SaveOptions(); }).GetComponentInChildren<Text>();
-            alertsOption = Row(settings, Swords, "Alerts", .4f, () => { alerts = !alerts; SaveOptions(); }).GetComponentInChildren<Text>();
-            Row(settings, Bag, "Back", .1f, () => PageOnly(inventory));
+            VolumeControl("Music", .67f, true);
+            VolumeControl("Sound effects", .50f, false);
+            labelsOption = Row(settings, Hammer, "Labels", .35f, () => { labels = !labels; SaveOptions(); }).GetComponentInChildren<Text>();
+            alertsOption = Row(settings, Swords, "Alerts", .205f, () => { alerts = !alerts; SaveOptions(); }).GetComponentInChildren<Text>();
+            Row(settings, Bag, "Back", .06f, () => PageOnly(inventory));
             modal.gameObject.SetActive(false);
+        }
+        void VolumeControl(string name, float y, bool music)
+        {
+            var row = Box(name + " row", settings, .09f, y, .82f, .16f);
+            var label = Caption(row, name, 0, .55f, .72f, .45f, 26, Ink);
+            label.alignment = TextAnchor.MiddleLeft;
+            var amount = Caption(row, "", .72f, .55f, .28f, .45f, 26, Ink);
+            amount.alignment = TextAnchor.MiddleRight;
+            var target = Box(name + " slider", row, 0, 0, 1, .56f);
+            target.gameObject.AddComponent<Image>().color = Color.clear;
+            var rail = Box("Track", target, .04f, .36f, .92f, .28f);
+            rail.gameObject.AddComponent<Image>().color = Ink;
+            var fill = Box("Fill", rail, 0, 0, 1, 1).gameObject.AddComponent<Image>();
+            fill.color = Teal;
+            var travel = Box("Travel", target, .04f, 0, .92f, 1);
+            var thumb = Box("Thumb", travel, 0, .04f, 0, .92f);
+            thumb.sizeDelta = new Vector2(26, 0);
+            var handle = thumb.gameObject.AddComponent<Image>();
+            handle.color = Ink;
+            Box("Grip", thumb, .23f, .15f, .54f, .70f).gameObject.AddComponent<Image>().color = Gold;
+            var slider = target.gameObject.AddComponent<Slider>();
+            slider.targetGraphic = handle;
+            slider.handleRect = thumb;
+            slider.fillRect = fill.rectTransform;
+            slider.maxValue = 100;
+            slider.wholeNumbers = true;
+            slider.value = (music ? g.audioPlayer.Music : g.audioPlayer.Effects) * 100;
+            amount.text = percent[(int)slider.value];
+            slider.onValueChanged.AddListener(value =>
+            {
+                amount.text = percent[(int)value];
+                g.audioPlayer.SetVolume(music, value / 100f);
+            });
         }
         void SaveOptions()
         {
@@ -212,12 +248,14 @@ namespace Torchlight
         }
         void PageOnly(RectTransform page)
         {
+            if (settings.gameObject.activeInHierarchy && page != settings) PlayerPrefs.Save();
             inventory.gameObject.SetActive(page == inventory); help.gameObject.SetActive(page == help); settings.gameObject.SetActive(page == settings);
             labelsOption.text = labels ? "Action labels • On" : "Action labels • Off";
             alertsOption.text = alerts ? "Enemy arrows • On" : "Enemy arrows • Off";
         }
         void TogglePack()
         {
+            if (settings.gameObject.activeInHierarchy) PlayerPrefs.Save();
             CloseTray(); HideBeacon(); g.ClearSelection();
             modal.gameObject.SetActive(!MenuOpen);
             if (MenuOpen)

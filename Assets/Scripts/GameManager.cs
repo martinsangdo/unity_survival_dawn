@@ -25,7 +25,11 @@ namespace Torchlight
         public BossFight Boss { get; private set; }
         public bool BossPending => night.finale && (Boss == null || !Boss.Defeated);
         public bool IsBoss(UnitController unit) => Boss != null && !Boss.Defeated && Boss.body == unit;
-        public void SpawnBoss(EnemyController body, Vector2 pos) => Boss = new BossFight(this, body, pos);
+        public void SpawnBoss(EnemyController body, Vector2 pos)
+        {
+            Boss = new BossFight(this, body, pos);
+            audioPlayer.Play(Cue.BossArrival);
+        }
         public void Removed(UnitController unit)
         {
             if (IsBoss(unit)) Boss.Kill();
@@ -66,8 +70,11 @@ namespace Torchlight
             r.transform.SetParent(parent, false); r.sprite = Art.Get(icon); r.sortingLayerName = "Structures";
             return r;
         }
+        public GameAudio audioPlayer;
         void Awake()
         {
+            audioPlayer = gameObject.AddComponent<GameAudio>();
+            audioPlayer.Init(this);
             Application.targetFrameRate = 60; QualitySettings.vSyncCount = 0;
             Screen.orientation = ScreenOrientation.AutoRotation;
             save = JsonUtility.FromJson<Profile>(PlayerPrefs.GetString(Key, "")) ?? new Profile();
@@ -117,6 +124,7 @@ namespace Torchlight
             int cost = data.upgradeCost * (Level(i) + 1);
             if (state != State.Prep || save.embers < cost || Level(i) >= 5) return;
             save.embers -= cost; save.levels[i]++; Persist(); hud.Refresh();
+            audioPlayer.Play(Cue.Upgrade);
         }
         public void Preview()
         {
@@ -196,6 +204,7 @@ namespace Torchlight
                 int health = kind switch { 0 => 45, 1 => 70, 2 => 140 + Level(4) * data.plateHealth,
                     3 => 240, 4 => 65, _ => 80 };
                 u.Init(this, Roles[kind], p, health);
+                if (!free) audioPlayer.Play(Cue.Recruit);
                 if (u is PawnGatherer worker)
                 {
                     worker.cargo = 0; worker.tree = worker.order = null; worker.load.enabled = false;
@@ -280,6 +289,7 @@ namespace Torchlight
                 if (hit is EnemyController foe)
                 {
                     Priority = Priority == foe ? null : foe;
+                    if (Priority) audioPlayer.Play(Cue.Order);
                     ClearSelection();
                     hud.Notify(Priority ? "Target marked. Defenders focus it when in range." : "Target cleared.");
                     return;
@@ -293,6 +303,7 @@ namespace Torchlight
                 if (Selected)
                 {
                     if (Selected.bow && !PermanentLight(p)) { hud.Notify("Choose a lit spot for ranged defenders"); return; }
+                    audioPlayer.Play(Cue.Order);
                     Selected.Assign(p); hud.Notify(""); hud.MarkDestination(p); ClearSelection(); return;
                 }
                 if (p.magnitude < .66f) { Refuel(); return; }
@@ -307,7 +318,9 @@ namespace Torchlight
                 }
                 var b = lights.Take(); if (!b) { hud.Notify("Beacon limit reached"); return; }
                 wood -= data.beacon; b.transform.position = p; b.hp = 60 + Level(2) * data.oilHealth;
-                b.Set(BeaconRadius); hud.CancelPlacement(); return;
+                b.Set(BeaconRadius); hud.CancelPlacement();
+                audioPlayer.Play(Cue.Build);
+                return;
             }
             if (night.cliffs && Lit(p)) foreach (var s in sites)
                     if (s.enabled && Vector2.Distance(s.transform.position, p) < .8f) { s.enabled = false; gold += 30; hud.Gain(p, 30, true); return; }
@@ -337,6 +350,7 @@ namespace Torchlight
             if (!best) { hud.Notify("Hire a pawn to gather wood"); return; }
             best.tree = null;
             best.order = t;
+            audioPlayer.Play(Cue.Order);
             Spark(t.transform.position);
             Guide.Ordered();
         }
@@ -346,6 +360,7 @@ namespace Torchlight
             if (wood < data.refuel) { hud.Notify("Need wood. Tap a tree or claim +50 wood."); return; }
             if (fuel >= MaxFuel) { hud.Notify("Campfire fuel is full."); return; }
             Guide.Fueled();
+            audioPlayer.Play(Cue.Refuel);
             hud.Notify($"Campfire refueled • {data.refuel} wood used");
             hud.MarkDestination(fire.transform.position);
             wood -= data.refuel; fuel = Mathf.Min(MaxFuel, fuel + MaxFuel * data.refill / 100);
@@ -434,6 +449,7 @@ namespace Torchlight
         }
         public void Shoot(Vector2 p, UnitController enemy, float damage, float pierceRange = 0)
         {
+            audioPlayer.Play(Cue.Arrow);
             var e = Fx(p, Art.Get("arrow"), 2, enemy is EnemyController && perk == 2 ? Color.red : Color.white);
             if (e) { e.target = enemy; e.life = enemy.life; e.damage = damage; e.origin = p; e.pierceRange = pierceRange; }
             else enemy.Hurt(damage);

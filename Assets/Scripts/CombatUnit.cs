@@ -29,6 +29,7 @@ namespace Torchlight
             }
             if (!bow && Vector2.Distance(P, enemy.P) > Reach) { Walk(enemy.P, 2.7f, dt); return; }
             if (!Strike(enemy.P - P, bow ? 1.1f : .75f)) return;
+            if (!bow) g.audioPlayer.Play(Cue.Sword);
             if (role == "guardian") enemy.Hurt(12);
             else if (role == "ranger") g.Shoot(P, enemy, 19 + g.Level(3) * g.data.arrowDamage, Range);
             else if (bow) g.Shoot(P, enemy, 15 + g.Level(3) * g.data.arrowDamage);

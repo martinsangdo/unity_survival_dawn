@@ -20,10 +20,11 @@ namespace Torchlight
         }
         public string role { get; private set; }
         int row, request, swing;
-        float elapsed, rate;
+        float elapsed, rate, stepDistance;
         bool attacking, contacted;
         public void Init(GameManager game, string icon, Vector2 pos, float health)
         {
+            stepDistance = 0;
             life++; slow = 0; g = game; hp = MaxHealth = health; cooldown = 0;
             transform.position = pos; transform.rotation = Quaternion.identity;
             bossArt = null; verticalFacing = 0;
@@ -79,7 +80,14 @@ namespace Torchlight
             Vector2 next = g.board.Step(P, dest);
             if ((next - P).sqrMagnitude < .000001f) return;
             Face(next - P);
-            transform.position = Vector2.MoveTowards(P, next, speed * dt * (slow > 0 ? .5f : 1));
+            Vector2 from = P;
+            transform.position = Vector2.MoveTowards(from, next, speed * dt * (slow > 0 ? .5f : 1));
+            stepDistance += Vector2.Distance(from, P);
+            if (stepDistance >= .6f)
+            {
+                stepDistance %= .6f;
+                g.audioPlayer.Play(Cue.Step);
+            }
             Pose(1, 10 * speed / 2);
         }
         protected void Pose(int clip, float fps) { request = clip; rate = fps; }

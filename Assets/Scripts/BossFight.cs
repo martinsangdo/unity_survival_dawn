@@ -112,6 +112,7 @@ namespace Torchlight
         public void Kill()
         {
             Defeated = true;
+            game.audioPlayer.Play(Cue.BossDefeat);
             Casting = false;
             game.hud.Notify(Name + " defeated! Protect the fire.");
         }
@@ -159,6 +160,7 @@ namespace Torchlight
             if (timer > 0) return;
             if (!Casting) { Aim(); return; }
             Casting = false;
+            game.audioPlayer.Play(Cue.BossAttack);
             Resolve();
             timer = spell == Spell.Meteor || spell == Spell.Volley ? .65f :
                 spell == Spell.Frost ? 1 : body.hp < body.MaxHealth * .5f ? 2 : 3.4f;

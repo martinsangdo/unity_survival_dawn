@@ -2,6 +2,14 @@
 
 *Survive Until Dawn*
 
+## Audio
+
+Open **Backpack → Settings** during a night. Music (35% by default) controls the score and the victory and defeat themes. Sound effects (75%) controls gameplay, alerts, ambience and interface sounds. Both sliders apply immediately, mute at zero and save independently on the device.
+
+The original 36-second score starts with a plucked melody, pipe and bowed accompaniment. Drum and horn layers share the same playback clock and rise during combat and boss encounters. Fire, wind and woodland sounds loop separately. A low-fuel alert sounds at 30% and resets once fuel exceeds 35%. The visual warnings remain available with sound muted.
+
+Run `python3 Tools/game_audio.py` with NumPy and SciPy to reproduce the 25 mono WAV files under `Assets/Resources/Audio`. The script uses no prerecorded samples or network access. The Unity importer keeps long loops compressed in memory and uses PCM for short cues. See [audio provenance](ARTWORK-PROVENANCE.md#audio).
+
 ## Boss artwork
 
 The 40 bosses use stable artwork IDs in `Assets/Resources/Bosses`. NightData maps each environment to one boss. IDs 01–10 use 384-pixel cells and IDs 11–40 use 192-pixel cells. Both formats use the same world-space scale and animation timing. Each side-view sheet has four columns and four rows. From the top, the rows show idle, movement, attack and casting. Side poses face right and mirror horizontally. Each companion Vertical sheet contains north movement, south movement, north action and south action rows. Vertical idle holds the first pose. Vertical attacks and casts share a directional action row at their respective speeds. Each Death sheet contains eight poses in two rows, played once at 10 fps. See [artwork provenance](ARTWORK-PROVENANCE.md). Keep the point-filtered import settings and the ground line at 81% of the cell height when replacing art. See the [30 new boss designs](BossReview/RegionalBosses.png). Run `python3 Tools/boss_sprites.py` with Pillow (10.1+), NumPy and SciPy to rebuild the regional sheets, HUD portraits, review image and hash manifest from [the source poses](BossReview/Keyframes). Use `--out <folder>` for a review build outside Unity. Check the pose order in the packer when replacing a source sheet. The source rows can include extra steps or a defeated pose at the start of the next row.

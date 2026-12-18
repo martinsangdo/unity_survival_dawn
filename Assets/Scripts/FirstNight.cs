@@ -38,6 +38,7 @@ namespace Torchlight
             if (Current == Step.Fight && (game.gold > initialGold || game.night.seconds - game.remaining >= 32))
             {
                 Skip();
+                game.audioPlayer.Play(Cue.GuideDone);
                 game.hud.Notify("You're in command!");
             }
         }

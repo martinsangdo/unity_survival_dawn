@@ -130,6 +130,43 @@ public static class RelayChecks
         Require(button && button.interactable, name);
         button.onClick.Invoke();
     }
+    static void CheckAudio(GameManager g)
+    {
+        Require(Object.FindObjectsByType<AudioListener>().Length == 1, "one audio listener");
+        var tracks = g.audioPlayer.GetComponents<AudioSource>();
+        Require(tracks.Length == 8, "reusable audio channels");
+        var clips = Resources.LoadAll<AudioClip>("Audio");
+        Require(clips.Length == 25, "sound library");
+        foreach (var clip in clips)
+            Require(clip.samples > 0 && clip.channels == 1, "audio data " + clip.name);
+        foreach (Cue cue in System.Enum.GetValues(typeof(Cue)))
+            Require(Resources.Load<AudioClip>("Audio/" + cue), "cue " + cue);
+        g.number = 1; g.Preview(); g.Begin();
+        Click("Backpack"); Click("Settings");
+        var music = GameObject.Find("Music slider").GetComponent<UnityEngine.UI.Slider>();
+        var fx = GameObject.Find("Sound effects slider").GetComponent<UnityEngine.UI.Slider>();
+        float initialMusic = music.value, initialFx = fx.value;
+        try
+        {
+            fx.value = 73; music.value = 0;
+            Require(g.audioPlayer.Music == 0 && Mathf.Approximately(g.audioPlayer.Effects, .73f), "mute only music");
+            music.value = 41; fx.value = 0;
+            Require(g.audioPlayer.Effects == 0 && Mathf.Approximately(g.audioPlayer.Music, .41f), "mute only effects");
+            Click("Back"); Click("Settings");
+            Require(Mathf.Approximately(PlayerPrefs.GetFloat("relay.test.audio.music"), .41f) &&
+                PlayerPrefs.GetFloat("relay.test.audio.effects", -1) == 0, "save volume controls");
+            music.value = 0;
+            foreach (var source in tracks) Require(source.volume == 0, "full mute");
+        }
+        finally
+        {
+            music.value = initialMusic;
+            fx.value = initialFx;
+            Click("Close");
+        }
+        g.Preview();
+        Debug.Log("AUDIO CHECKS PASSED");
+    }
     static void CheckCampaignMap(GameManager g)
     {
         int unlocked = g.save.unlocked;
@@ -599,6 +636,7 @@ public static class RelayChecks
                 EditorApplication.Exit(0);
                 return;
             }
+            CheckAudio(g);
             CheckCampaignMap(g);
             CheckBosses(g);
             CheckRoster(g);

@@ -34,7 +34,9 @@ namespace Torchlight
             {
                 var bg = r.gameObject.AddComponent<Image>(); bg.sprite = icons[3]; bg.type = Image.Type.Sliced;
                 bg.color = accent ? new Color(1, .95f, .76f) : Color.white;
-                var b = r.gameObject.AddComponent<Button>(); b.targetGraphic = bg; b.onClick.AddListener(action);
+                var b = r.gameObject.AddComponent<Button>(); b.targetGraphic = bg;
+                b.onClick.AddListener(() => g.audioPlayer.Play(Cue.Click));
+                b.onClick.AddListener(action);
             }
             var t = Box("Label", r, .02f, .05f, .96f, .9f).gameObject.AddComponent<Text>();
             t.font = font; t.alignment = TextAnchor.MiddleCenter; t.fontStyle = FontStyle.Bold;

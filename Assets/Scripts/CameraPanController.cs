@@ -58,6 +58,17 @@ namespace Torchlight
         }
         void Update()
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (Application.isFocused && Input.GetKeyDown(KeyCode.Escape))
+            {
+                held = multiTouch = false;
+                if (game.Running && !game.hud.MenuOpen && game.mode == 1)
+                    game.hud.CancelPlacement();
+                else
+                    Application.Quit();
+                return;
+            }
+#endif
             if (!game.Running || game.hud.MenuOpen || !Application.isFocused)
             {
                 held = multiTouch = false;
