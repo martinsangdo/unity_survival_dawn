@@ -10,24 +10,58 @@ namespace Torchlight
             Frost, Shatter, Burrow, Sand, Meteor, Eruption, Rally, Guard, Eclipse }
         sealed class Pattern
         {
-            public readonly string name, combatRole;
+            public readonly string name, combatRole, opening;
             public readonly Spell[] cycle;
-            public Pattern(string name, string combatRole, params Spell[] cycle)
+            public Pattern(string name, string combatRole, string opening, params Spell[] cycle)
             {
-                this.name = name; this.combatRole = combatRole; this.cycle = cycle;
+                this.name = name;
+                this.combatRole = combatRole;
+                this.opening = opening;
+                this.cycle = cycle;
             }
         }
+        // Indexed by the boss art slot. The named opening recurs at the start of every cycle.
         static readonly Pattern[] patterns = {
-            new("Briar Chief", "goblin", Spell.Pack, Spell.Thorns),
-            new("Tidecaller", "marksman", Spell.Tide, Spell.Volley, Spell.Volley),
-            new("Gilded Sentinel", "armored", Spell.Shell, Spell.Quake),
-            new("Mire Witch", "shaman", Spell.Drain, Spell.Mist),
-            new("Siege Marshal", "armored", Spell.Charge, Spell.Bomb, Spell.Bomb),
-            new("Frost Giant", "brute", Spell.Frost, Spell.Shatter),
-            new("Sand Wyrm", "scout", Spell.Burrow, Spell.Sand),
-            new("Magma Titan", "brute", Spell.Meteor, Spell.Meteor, Spell.Eruption),
-            new("Fallen King", "knight", Spell.Guard, Spell.Rally, Spell.Quake),
-            new("Lord of Shadows", "scout", Spell.Eclipse, Spell.Drain, Spell.Burrow, Spell.Volley)
+            new("Briar Chief", "goblin", "Goblin call", Spell.Pack, Spell.Thorns),
+            new("Tidecaller", "marksman", "High tide", Spell.Tide, Spell.Volley, Spell.Volley),
+            new("Gilded Sentinel", "armored", "Golden shield", Spell.Shell, Spell.Quake),
+            new("Mire Witch", "shaman", "Life siphon", Spell.Drain, Spell.Mist),
+            new("Siege Marshal", "armored", "Siege charge", Spell.Charge, Spell.Bomb, Spell.Bomb),
+            new("Frost Giant", "brute", "Deep freeze", Spell.Frost, Spell.Shatter),
+            new("Sand Wyrm", "scout", "Tunnel strike", Spell.Burrow, Spell.Sand),
+            new("Magma Titan", "brute", "Meteor shower", Spell.Meteor, Spell.Meteor, Spell.Eruption),
+            new("Fallen King", "knight", "Royal guard", Spell.Guard, Spell.Rally, Spell.Quake),
+            new("Lord of Shadows", "scout", "Eclipse", Spell.Eclipse, Spell.Drain, Spell.Burrow, Spell.Volley),
+            new("Spearleaf Mantis", "scout", "Leaf blades", Spell.Thorns, Spell.Charge, Spell.Thorns),
+            new("Prismwing Bat", "scout", "Prism spray", Spell.Volley, Spell.Drain, Spell.Volley),
+            new("Mistveil Heron", "scout", "River fog", Spell.Mist, Spell.Tide, Spell.Thorns),
+            new("Anchorclaw Crab", "armored", "Anchor slam", Spell.Quake, Spell.Shell, Spell.Tide),
+            new("Boulderback Otter", "scout", "Rock slide", Spell.Bomb, Spell.Burrow, Spell.Tide),
+            new("Goldpan Tortoise", "armored", "Gilt shell", Spell.Shell, Spell.Sand, Spell.Quake),
+            new("Wickwing Moth", "scout", "Wick flare", Spell.Meteor, Spell.Mist, Spell.Drain),
+            new("Coppercoil Centipede", "scout", "Coil ambush", Spell.Burrow, Spell.Quake, Spell.Charge),
+            new("Millstone Eel", "scout", "Flood surge", Spell.Tide, Spell.Drain, Spell.Burrow),
+            new("Tombstone Raven", "scout", "Grave call", Spell.Pack, Spell.Mist, Spell.Volley),
+            new("Lanternjaw Toad", "shaman", "Soul gulp", Spell.Drain, Spell.Burrow, Spell.Mist),
+            new("Bonehorn Ram", "brute", "Horn rush", Spell.Charge, Spell.Shatter, Spell.Sand),
+            new("Walking Portcullis", "armored", "Gate guard", Spell.Guard, Spell.Shell, Spell.Charge),
+            new("Galecrest Wolf", "scout", "Gale howl", Spell.Sand, Spell.Charge, Spell.Pack),
+            new("Rimebranch Elk", "scout", "Rime snare", Spell.Frost, Spell.Charge, Spell.Thorns),
+            new("Shardtusk Walrus", "brute", "Ice crush", Spell.Shatter, Spell.Tide, Spell.Frost),
+            new("Saltplume Condor", "scout", "Salt spray", Spell.Volley, Spell.Sand, Spell.Burrow),
+            new("Sunwheel Beetle", "armored", "Solar armor", Spell.Shell, Spell.Charge, Spell.Eruption),
+            new("Mirrorfin Ray", "scout", "Mirror wave", Spell.Tide, Spell.Volley, Spell.Drain),
+            new("Glasshook Scorpion", "scout", "Glass sting", Spell.Thorns, Spell.Sand, Spell.Burrow),
+            new("Coalhide Boar", "brute", "Ember rush", Spell.Charge, Spell.Eruption, Spell.Bomb),
+            new("Ashen Salamander", "scout", "Ash cloud", Spell.Mist, Spell.Meteor, Spell.Eruption),
+            new("Furnaceback Rhino", "brute", "Furnace blast", Spell.Eruption, Spell.Charge, Spell.Shell),
+            new("Siege Tower Spider", "armored", "Siege shells", Spell.Bomb, Spell.Guard, Spell.Volley),
+            new("The Cracked Bell", "armored", "Death knell", Spell.Quake, Spell.Rally, Spell.Drain),
+            new("Velvetfan Peacock", "scout", "Fan barrage", Spell.Volley, Spell.Mist, Spell.Rally),
+            new("Gilded Sarcophagus", "knight", "Tomb wardens", Spell.Guard, Spell.Drain, Spell.Shell),
+            new("Cloudborne Whale", "brute", "Cloudburst", Spell.Tide, Spell.Frost, Spell.Meteor),
+            new("Starless Squid", "shaman", "Void siphon", Spell.Drain, Spell.Eclipse, Spell.Mist, Spell.Volley),
+            new("Hollow Flamekeeper", "knight", "Dying light", Spell.Eclipse, Spell.Meteor, Spell.Guard, Spell.Eruption),
         };
 
         readonly GameManager game;
@@ -46,8 +80,22 @@ namespace Torchlight
         float timer = 2, castDuration;
         public float CastProgress => Casting ? 1 - timer / castDuration : 0;
         Spell spell;
-        public static int IndexFor(int number) => NightData.MapIndex(number) % patterns.Length;
+        public static int IndexFor(int number) => NightData.BossIndex(number);
         public static string Title(int number) => patterns[IndexFor(number)].name;
+
+        public static string Tip(int number) => Counter(patterns[IndexFor(number)].cycle[0]);
+
+        static string Counter(Spell attack) => attack switch
+        {
+            Spell.Pack => "Intercept the goblins",
+            Spell.Guard => "Intercept the guards",
+            Spell.Rally => "Finish wounded enemies",
+            Spell.Charge => "Guard the campfire",
+            Spell.Shell => "Target other enemies for 3s",
+            Spell.Tide or Spell.Sand => "Move inside the ring",
+            Spell.Eclipse => "Move out and refuel",
+            _ => "Move out of the ring"
+        };
 
         public BossFight(GameManager g, EnemyController enemy, Vector2 position)
         {
@@ -91,13 +139,15 @@ namespace Torchlight
             };
             if (spell == Spell.Tide || spell == Spell.Sand || spell == Spell.Eclipse) Center = Vector2.zero;
             if (spell == Spell.Quake || spell == Spell.Shatter || spell == Spell.Eruption) Center = body.P;
-            Warning = spell switch
+            string move = spell == pattern.cycle[0] ? pattern.opening : spell switch
             {
-                Spell.Pack => "Calling goblins", Spell.Guard => "Calling guards", Spell.Rally => "Healing troops",
-                Spell.Charge => "Charging the fire", Spell.Shell => "Raising shield",
-                Spell.Tide or Spell.Sand => spell + " • Move inside the ring",
-                _ => spell + " • Move out of the ring"
+                Spell.Pack => "Goblin call",
+                Spell.Guard => "Guards incoming",
+                Spell.Rally => "Healing troops",
+                Spell.Shell => "Shield",
+                _ => spell.ToString()
             };
+            Warning = move + " • " + Counter(spell);
             Casting = true;
             castDuration = timer = spell == Spell.Meteor || spell == Spell.Volley ? 1.1f : 1.8f;
         }

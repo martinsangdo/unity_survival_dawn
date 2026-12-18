@@ -24,7 +24,7 @@ namespace Torchlight
         SpriteRenderer castRing, bossRing;
         Text bossLabel;
         Image bossHealth, crest;
-        readonly Sprite[] crests = new Sprite[10];
+        readonly Sprite[] crests = new Sprite[40];
         SpriteRenderer focus, reach, range, marker;
         static readonly Color Red = new Color32(255, 92, 72, 255), Mint = new Color32(92, 246, 184, 255);
         public void Notify(string message) { notice = message; expires = Time.time + 2.6f; }
@@ -91,10 +91,16 @@ namespace Torchlight
             castRing = MakeRing("Boss attack", Red);
             bossRing = MakeRing("Boss", Gold);
             bossLabel = Label("", .21f, .713f, .58f, .063f, 23, null, true);
+            bossLabel.rectTransform.anchorMin = new Vector2(.14f, .14f);
             var banner = (RectTransform)bossLabel.transform.parent;
             var backdrop = banner.gameObject.AddComponent<Image>();
             backdrop.color = Ink; backdrop.raycastTarget = false;
-            for (int i = 0; i < crests.Length; i++) crests[i] = Art.Get("crest" + i);
+            for (int i = 0; i < 10; i++) crests[i] = Art.Get("crest" + i);
+            // The route can show several bosses without loading their animation sheets.
+            var portraits = Resources.Load<Texture2D>("Bosses/Portraits");
+            for (int i = 0; i < 30; i++)
+                crests[10 + i] = Sprite.Create(portraits, new Rect(i % 6 * 64, (4 - i / 6) * 64, 64, 64),
+                    Vector2.one * .5f, 64, 0, SpriteMeshType.FullRect);
             crest = Picture(banner, crests[0], .01f, .06f, .125f, .97f);
             crest.color = Gold;
             bossHealth = Box("Boss HP", banner, 0, 0, 1, .1f).gameObject.AddComponent<Image>();
@@ -213,7 +219,9 @@ namespace Torchlight
             if (alive)
             {
                 bossLabel.text = boss.Name;
-                crest.sprite = crests[BossFight.IndexFor(g.number)];
+                int bossId = BossFight.IndexFor(g.number);
+                crest.sprite = crests[bossId];
+                crest.color = bossId < 10 ? Gold : Color.white;
                 bossHealth.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(boss.body.hp / boss.body.MaxHealth), .1f);
                 castRing.transform.position = boss.Center;
                 castRing.transform.localScale = Vector3.one * 2 * boss.Radius;

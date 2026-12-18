@@ -50,7 +50,7 @@ namespace Torchlight
             {
                 string path = $"Bosses/Boss{index + 1:00}";
                 side = Slice(path, 4, 1);
-                vertical = Slice(path + "Vertical", 4, verticalScale[index]);
+                vertical = Slice(path + "Vertical", 4, index < verticalScale.Length ? verticalScale[index] : 1f);
                 var defeat = Slice(path + "Death", 2, 1);
                 death = new[] { new Sprite[4], new Sprite[4] };
                 for (int i = 0; i < 8; i++) death[i / 4][i % 4] = defeat[i / 4, i % 4];
@@ -61,8 +61,8 @@ namespace Torchlight
             static Sprite[,] Slice(string path, int rows, float scale)
             {
                 var atlas = Resources.Load<Texture2D>(path);
-                const int size = 384;
-                if (!atlas || atlas.width != size * 4 || atlas.height != size * rows)
+                int size = atlas ? atlas.width / 4 : 0;
+                if ((size != 384 && size != 192) || atlas.width != size * 4 || atlas.height != size * rows)
                     throw new System.InvalidOperationException("Invalid boss atlas " + path);
                 var frames = new Sprite[rows, 4];
                 var pivot = new Vector2(.5f, .19f + .23f / scale);

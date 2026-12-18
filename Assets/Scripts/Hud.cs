@@ -162,7 +162,9 @@ namespace Torchlight
                 int lastNight = first + NightsPerRow - 1;
                 stops[row].text = $"{NightData.MapIndex(first) + 1:00}  {g.data.nights[first - 1].biome}";
                 bosses[row].text = $"Boss • {BossFight.Title(lastNight)}";
-                badges[row].sprite = crests[BossFight.IndexFor(first)];
+                int bossId = BossFight.IndexFor(first);
+                badges[row].sprite = crests[bossId];
+                badges[row].color = bossId < 10 ? Gold : Color.white;
             }
             for (int i = 0; i < nodes.Length; i++)
             {
@@ -235,7 +237,7 @@ namespace Torchlight
                 ? $"Defeat {BossFight.Title(g.number)} before dawn.\nKeep the fire lit."
                 : "Keep the fire lit until dawn.";
             instructions.text = g.night.finale
-                ? "The boss arrives with 01:00 left.\nRecruit defenders and refuel the fire."
+                ? $"The boss arrives with 01:00 left.\nFirst attack • {BossFight.Tip(g.number)}."
                 : $"Tap a tree to gather wood.\nTap the fire to refuel it for {g.data.refuel} wood.\nYour defenders fight automatically.";
             bool first = g.number == 1;
             guideStart.text = first ? "Start Night 1 with guide" : $"Start Night {g.number}";

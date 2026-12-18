@@ -1,31 +1,78 @@
-# Heroes by Fire — Survive Until Dawn
+# Heroes by Fire
+
+*Survive Until Dawn*
 
 ## Boss artwork
 
-The ten transparent side-view sheets in `Assets/Resources/Bosses` are numbered in map order. Each 1536 × 1536 sheet has four 384 × 384 frames per row. From the top, the rows show idle, movement, attack and casting. Side poses face right and mirror horizontally. Each companion Vertical sheet contains north movement, south movement, north action and south action rows. Vertical idle holds the first pose. Vertical attacks and casts share a directional action row at their respective speeds. Each Death sheet contains eight poses in two rows, played once at 10 fps. See [artwork provenance](ARTWORK-PROVENANCE.md). Keep the point-filtered import settings and the ground line at 81% of the cell height when replacing art. The sheets contain original boss designs generated for this project.
+The 40 bosses use stable artwork IDs in `Assets/Resources/Bosses`. NightData maps each environment to one boss. IDs 01–10 use 384-pixel cells and IDs 11–40 use 192-pixel cells. Both formats use the same world-space scale and animation timing. Each side-view sheet has four columns and four rows. From the top, the rows show idle, movement, attack and casting. Side poses face right and mirror horizontally. Each companion Vertical sheet contains north movement, south movement, north action and south action rows. Vertical idle holds the first pose. Vertical attacks and casts share a directional action row at their respective speeds. Each Death sheet contains eight poses in two rows, played once at 10 fps. See [artwork provenance](ARTWORK-PROVENANCE.md). Keep the point-filtered import settings and the ground line at 81% of the cell height when replacing art. See the [30 new boss designs](BossReview/RegionalBosses.png). Run `python3 Tools/boss_sprites.py` with Pillow (10.1+), NumPy and SciPy to rebuild the regional sheets, HUD portraits, review image and hash manifest from [the source poses](BossReview/Keyframes). Use `--out <folder>` for a review build outside Unity. Check the pose order in the packer when replacing a source sheet. The source rows can include extra steps or a defeated pose at the start of the next row.
 
-`CharacterArt.Boss` loads the requested sheet. `UnitController` maps the existing combat animation clock to the new poses. Spell progress comes from `BossFight`. Use `-relayPreview -guidePreview -bossPreview` for a staged Night 96 screenshot.
+`CharacterArt.Boss` loads the requested sheet. `UnitController` maps the existing combat animation clock to the new poses. Spell progress comes from `BossFight`. Use `-relayPreview -guidePreview -bossPreview` for a staged Night 114 screenshot.
 
 ## Finale nights
 
-Every twelfth night brings a boss at 01:00 remaining. Defeat it before the timer reaches zero and protect the campfire until dawn. A surviving boss ends the run without a rescue or progression reward. The attack banner tells you whether to move inside or outside the marked ring.
+Every third night brings a boss at 01:00 remaining. Defeat it before the timer reaches zero and protect the campfire until dawn. A surviving boss ends the run without a rescue or progression reward. The attack banner tells you whether to move inside or outside the marked ring.
 
-| Night | Boss | Pattern |
-|---|---|---|
-| 12 | Briar Chief | Summons a pair of goblins, then targets a defender with thorns. |
-| 24 | Tidecaller | Hits units beyond the camp ring, then fires two volleys. |
-| 36 | Gilded Sentinel | Resists 75% of direct damage, then strikes nearby units. |
-| 48 | Mire Witch | Drains health and casts mist that also damages beacons. |
-| 60 | Siege Marshal | Rushes the fire, then bombs two marked spots. |
-| 72 | Frost Giant | Slows movement before a close-range shatter attack. |
-| 84 | Sand Wyrm | Burrows to a marked spot, then slows units outside camp. |
-| 96 | Magma Titan | Drops two meteors and erupts around itself. |
-| 108 | Fallen King | Summons armored guards, heals nearby enemies and slams the ground. |
-| 120 | Lord of Shadows | Drains fuel, steals health, burrows and fires a volley. |
+| Night | Map | Boss | Opening move | Attack sequence |
+|---:|---|---|---|---|
+| 3 | Whispering Woods | Briar Chief | Goblin call | Pack → Thorns |
+| 6 | Bamboo Grove | Spearleaf Mantis | Leaf blades | Thorns → Charge → Thorns |
+| 9 | Crystal Caves | Prismwing Bat | Prism spray | Volley → Drain → Volley |
+| 12 | Mistfall Creek | Mistveil Heron | River fog | Mist → Tide → Thorns |
+| 15 | River Crossing | Tidecaller | High tide | Tide → Volley → Volley |
+| 18 | Pirate Coast | Anchorclaw Crab | Anchor slam | Quake → Shell → Tide |
+| 21 | Otterbank Bluffs | Boulderback Otter | Rock slide | Bomb → Burrow → Tide |
+| 24 | Prospector's Bend | Goldpan Tortoise | Gilt shell | Shell → Sand → Quake |
+| 27 | Gold Hollows | Gilded Sentinel | Golden shield | Shell → Quake |
+| 30 | Lantern Mine | Wickwing Moth | Wick flare | Meteor → Mist → Drain |
+| 33 | Copperdeep Caverns | Coppercoil Centipede | Coil ambush | Burrow → Quake → Charge |
+| 36 | Drowned Quarry | Millstone Eel | Flood surge | Tide → Drain → Burrow |
+| 39 | Marsh of Shadows | Mire Witch | Life siphon | Drain → Mist |
+| 42 | Haunted Cemetery | Tombstone Raven | Grave call | Pack → Mist → Volley |
+| 45 | Witchlight Bog | Lanternjaw Toad | Soul gulp | Drain → Burrow → Mist |
+| 48 | Skullgate Pass | Bonehorn Ram | Horn rush | Charge → Shatter → Sand |
+| 51 | Goblin Stronghold | Siege Marshal | Siege charge | Charge → Bomb → Bomb |
+| 54 | Ironwatch Keep | Walking Portcullis | Gate guard | Guard → Shell → Charge |
+| 57 | Howling Ridge | Galecrest Wolf | Gale howl | Sand → Charge → Pack |
+| 60 | Frostpine Vale | Rimebranch Elk | Rime snare | Frost → Charge → Thorns |
+| 63 | Frozen Highlands | Frost Giant | Deep freeze | Frost → Shatter |
+| 66 | Shattered Glacier | Shardtusk Walrus | Ice crush | Shatter → Tide → Frost |
+| 69 | Saltwind Canyon | Saltplume Condor | Salt spray | Volley → Sand → Burrow |
+| 72 | Sunbleached Flats | Sunwheel Beetle | Solar armor | Shell → Charge → Eruption |
+| 75 | Scorched Desert | Sand Wyrm | Tunnel strike | Burrow → Sand |
+| 78 | Mirage Basin | Mirrorfin Ray | Mirror wave | Tide → Volley → Drain |
+| 81 | Blackglass Dunes | Glasshook Scorpion | Glass sting | Thorns → Sand → Burrow |
+| 84 | Cinder Gorge | Coalhide Boar | Ember rush | Charge → Eruption → Bomb |
+| 87 | Volcanic Rift | Magma Titan | Meteor shower | Meteor → Meteor → Eruption |
+| 90 | Ashfall Crater | Ashen Salamander | Ash cloud | Mist → Meteor → Eruption |
+| 93 | Emberstone Bridge | Furnaceback Rhino | Furnace blast | Eruption → Charge → Shell |
+| 96 | Fallen Ramparts | Siege Tower Spider | Siege shells | Bomb → Guard → Volley |
+| 99 | Forgotten Kingdom | Fallen King | Royal guard | Guard → Rally → Quake |
+| 102 | Hollow Cathedral | The Cracked Bell | Death knell | Quake → Rally → Drain |
+| 105 | Crownless Court | Velvetfan Peacock | Fan barrage | Volley → Mist → Rally |
+| 108 | Tomb of Kings | Gilded Sarcophagus | Tomb wardens | Guard → Drain → Shell |
+| 111 | Floating Islands | Cloudborne Whale | Cloudburst | Tide → Frost → Meteor |
+| 114 | Moonless Abyss | Starless Squid | Void siphon | Drain → Eclipse → Mist → Volley |
+| 117 | The Last Lantern | Hollow Flamekeeper | Dying light | Eclipse → Meteor → Guard → Eruption |
+| 120 | Eternal Darkness | Lord of Shadows | Eclipse | Eclipse → Drain → Burrow → Volley |
 
 ## Campaign map
 
-From camp, open **Campaign map** to browse the route. The arrows show earlier or later nights, including locked regions. A gold emblem marks each boss night. Tap an unlocked number to select it in camp, or **Back to camp** to keep your current selection.
+From camp, open **Campaign map** to browse the route. The arrows show earlier or later nights, including locked regions. A boss emblem or portrait marks the third night of each map. Tap an unlocked number to select it in camp, or **Back to camp** to keep your current selection.
+
+Each row below covers one region. Play its maps from left to right, three nights per map. Each map has one boss. Its opening move and counter appear during the fight. The camp screen previews the counter on boss nights. Existing saves keep the same unlocked night, upgrades, gold and embers. A saved Night 6 now opens Bamboo Grove.
+
+| Nights | First map | Second map | Third map | Fourth map |
+|---|---|---|---|---|
+| 1–12 | Whispering Woods | Bamboo Grove | Crystal Caves | Mistfall Creek |
+| 13–24 | River Crossing | Pirate Coast | Otterbank Bluffs | Prospector's Bend |
+| 25–36 | Gold Hollows | Lantern Mine | Copperdeep Caverns | Drowned Quarry |
+| 37–48 | Marsh of Shadows | Haunted Cemetery | Witchlight Bog | Skullgate Pass |
+| 49–60 | Goblin Stronghold | Ironwatch Keep | Howling Ridge | Frostpine Vale |
+| 61–72 | Frozen Highlands | Shattered Glacier | Saltwind Canyon | Sunbleached Flats |
+| 73–84 | Scorched Desert | Mirage Basin | Blackglass Dunes | Cinder Gorge |
+| 85–96 | Volcanic Rift | Ashfall Crater | Emberstone Bridge | Fallen Ramparts |
+| 97–108 | Forgotten Kingdom | Hollow Cathedral | Crownless Court | Tomb of Kings |
+| 109–120 | Floating Islands | Moonless Abyss | The Last Lantern | Eternal Darkness |
 
 ## Play in Unity
 
@@ -50,8 +97,8 @@ The optional guide pauses for instructions, tree selection, refueling and recrui
 ## Architecture and tuning
 
 - Assets/Campaign.asset holds the 120 serialized NightData records, prices and progression coefficients. Edit this asset to balance the game. Generate() supplies defaults when creating a fresh campaign. Keep sizes within the 40 × 40 navigation buffer and durations within the 210-second HUD cache.
-- Specialist waves alternate with standard waves beginning on Night 13. Goblin archers, armored goblins, barrel bombers, shamans and brutes debut on Nights 13, 25, 49, 73 and 85. Maps 9 and 10 add escorts and elite pairs.
-- NightPlan.cs contains one matching layout and wave plan per record. Keep both lists in campaign order. Maps 6–10 use ExpansionTerrain for terrain masks and pixel tiles. Progression uses the asset length. Existing saves at Night 60 unlock Night 61 on their next Night 60 victory.
+- Specialist waves alternate with standard waves beginning on Night 13. Goblin archers, armored goblins, barrel bombers, shamans and brutes debut on Nights 13, 25, 49, 73 and 85. Regions 9 and 10 add escorts and elite pairs.
+- NightPlan.cs contains one matching layout and wave plan per record. Keep both lists in campaign order. ExpansionTerrain supplies obstacle shapes and pixel tiles for 35 maps. The five original terrains use the base atlas. Progression uses the asset length. Existing saves at Night 60 unlock Night 61 on their next Night 60 victory.
 - GameManager owns the simulation clock. Prep, defeat, victory and card selection suspend simulation. Tick advances light, waves, actors, effects and end conditions. A tie at zero seconds favors dawn only if no boss is pending.
 - Board creates Ground_Tilemap and Colliders_Tilemap. River Crossing splits winding rivers around bridged islands. Gold Hollows has winding mountain ridges with two passes. Board checks row masks for clear paths and uses a reusable breadth-first queue around obstacles. Units move by transform and consult the same blocked cells as the collision map. Trees and friendly units allow passage.
 - Art loads Assets/Resources/TinySwords.png at 64 PPU with point filtering. LightPulse animates the flames and uses a separate radial SpriteMask. Darkness is a masked 235/255 black overlay. Damage digits, sparks and masks are generated separately.

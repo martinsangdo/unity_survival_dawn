@@ -159,28 +159,35 @@ public static class RelayChecks
         int unlocked = g.save.unlocked, embers = g.save.embers;
         var names = new System.Collections.Generic.HashSet<string>();
         var openings = new System.Collections.Generic.HashSet<string>();
-        for (int id = 12; id <= g.data.Count; id += 12)
+        var sheets = new System.Collections.Generic.HashSet<int>();
+        for (int id = 3; id <= g.data.Count; id += 3)
         {
+            int bossIndex = BossFight.IndexFor(id);
+            Require(sheets.Add(bossIndex) && bossIndex >= 0 && bossIndex < 40 &&
+                BossFight.IndexFor(id - 2) == bossIndex && BossFight.IndexFor(id - 1) == bossIndex,
+                "one distinct boss per map " + id);
+            int size = bossIndex < 10 ? 384 : 192;
             g.number = id; g.Preview(); g.Begin(); g.perk = 1;
             g.remaining = 60.25f; g.Tick(.1f);
             Require(g.Boss == null && g.BossPending, "early boss");
             g.Tick(.2f);
             var boss = g.Boss;
-            Require(boss != null && names.Add(boss.Name) && g.Count <= 30, "boss debut " + id);
-            var art = CharacterArt.Boss(id / 12 - 1);
+            Require(boss != null && boss.Name == BossFight.Title(id) && names.Add(boss.Name) && g.Count <= 30, "boss debut " + id);
+            var art = CharacterArt.Boss(bossIndex);
             var poses = art.side;
             var renderer = boss.body.GetComponent<SpriteRenderer>();
             var atlas = poses[0, 0].texture;
-            Require(atlas.name == $"Boss{id / 12:00}" && atlas.width == 1536 && atlas.height == 1536 &&
+            Require(atlas.name == $"Boss{bossIndex + 1:00}" && atlas.width == size * 4 && atlas.height == size * 4 &&
                 atlas.filterMode == FilterMode.Point && atlas.mipmapCount == 1, "boss import " + id);
             var cells = new System.Collections.Generic.HashSet<Rect>();
             foreach (Sprite pose in poses)
-                Require(pose.texture == atlas && cells.Add(pose.rect) && pose.rect.width == 384, "boss cell " + id);
+                Require(pose.texture == atlas && cells.Add(pose.rect) && pose.rect.width == size, "boss cell " + id);
             Require(cells.Count == 16 && (renderer.sprite == poses[1, 0] ||
                 renderer.sprite == art.vertical[0, 0] || renderer.sprite == art.vertical[1, 0]), "boss movement " + id);
             cells.Clear();
             foreach (Sprite pose in art.vertical)
-                Require(pose.texture.filterMode == FilterMode.Point && pose.texture.mipmapCount == 1 &&
+                Require(pose.rect.width == size && pose.rect.height == size &&
+                    pose.texture.filterMode == FilterMode.Point && pose.texture.mipmapCount == 1 &&
                     cells.Add(pose.rect) && pose.texture != atlas, "directional import " + id);
             Require(cells.Count == 16, "vertical frames " + id);
             cells.Clear();
@@ -188,7 +195,7 @@ public static class RelayChecks
                 foreach (var pose in line) Require(pose.texture.filterMode == FilterMode.Point &&
                     pose.texture.mipmapCount == 1 && cells.Add(pose.rect), "defeat import " + id);
             Require(cells.Count == 8, "death frames " + id);
-            foreach (var u in g.allies) u.transform.position = Vector2.right * (id == 24 ? 5 : 1);
+            foreach (var u in g.allies) u.transform.position = Vector2.right * (bossIndex == 1 ? 5 : 1);
             boss.body.Hurt(25);
             float health = boss.body.hp, fuel = g.fuel;
             int count = g.Count;
@@ -196,7 +203,7 @@ public static class RelayChecks
             boss.body.Tick(.01f);
             Require(renderer.sprite == poses[3, 0] || renderer.sprite == art.vertical[2, 0] ||
                 renderer.sprite == art.vertical[3, 0], "boss cast pose " + id);
-            Require(boss.Casting && openings.Add(boss.Warning), "opening cast " + id);
+            Require(boss.Casting && openings.Add(boss.Warning) && boss.Warning.Contains(BossFight.Tip(id)), "opening cast " + id);
             for (int j = 0; j < 4; j++)
             {
                 boss.Tick(2);
@@ -204,19 +211,19 @@ public static class RelayChecks
                 if (j == 0)
                 {
                     var pawn = g.allies[0];
-                    switch (id)
+                    switch (bossIndex)
                     {
-                        case 12: case 108: Require(g.Count == count + 2, "summons"); break;
-                        case 24: Require(pawn.hp < pawn.MaxHealth, "outer tide"); break;
-                        case 36:
+                        case 0: case 8: Require(g.Count == count + 2, "summons"); break;
+                        case 1: Require(pawn.hp < pawn.MaxHealth, "outer tide"); break;
+                        case 2:
                             boss.body.Hurt(20);
                             Require(Mathf.Approximately(health - boss.body.hp, 5), "shell mitigation"); break;
-                        case 48: Require(boss.body.hp > health && pawn.hp < pawn.MaxHealth, "drain"); break;
-                        case 60: Require(boss.Sprint > 0, "charge"); break;
-                        case 72: Require(pawn.slow > 0, "frost"); break;
-                        case 84: Require(boss.body.P == pawn.P, "burrow"); break;
-                        case 96: Require(pawn.hp == pawn.MaxHealth - 12, "meteor"); break;
-                        case 120: Require(g.fuel < fuel, "eclipse"); break;
+                        case 3: Require(boss.body.hp > health && pawn.hp < pawn.MaxHealth, "drain"); break;
+                        case 4: Require(boss.Sprint > 0, "charge"); break;
+                        case 5: Require(pawn.slow > 0, "frost"); break;
+                        case 6: Require(boss.body.P == pawn.P, "burrow"); break;
+                        case 7: Require(pawn.hp == pawn.MaxHealth - 12, "meteor"); break;
+                        case 9: Require(g.fuel < fuel, "eclipse"); break;
                     }
                 }
                 boss.Tick(4);
@@ -247,7 +254,7 @@ public static class RelayChecks
             Require(close.sprite == poses[0, 0], "boss idle " + id);
             recycled.Tick(.01f);
             Require(close.sprite == poses[2, 0], "boss attack windup " + id);
-            recycled.Tick(id == 24 ? .34f : .22f);
+            recycled.Tick(bossIndex == 1 ? .34f : .22f);
             Require(close.sprite == poses[2, 2], "boss impact " + id);
             foreach (var u in g.allies) u.transform.position = Vector2.zero;
             for (int dir = 0; dir < 2; dir++)
@@ -259,7 +266,7 @@ public static class RelayChecks
                 recycled.transform.position = side * .5f;
                 recycled.Tick(.01f);
                 Require(close.sprite == art.vertical[dir + 2, 0], "vertical windup " + id);
-                recycled.Tick(id == 24 ? .34f : .22f);
+                recycled.Tick(bossIndex == 1 ? .34f : .22f);
                 Require(close.sprite == art.vertical[dir + 2, 2], "vertical impact " + id);
                 g.Boss.Tick(2);
                 recycled.Tick(.01f);
@@ -554,7 +561,7 @@ public static class RelayChecks
                     }
                     if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-bossPreview") >= 0)
                     {
-                        g.number = 96; g.Preview(); g.Begin(); g.perk = 1;
+                        g.number = 114; g.Preview(); g.Begin(); g.perk = 1;
                         g.remaining = 60; g.Tick(.1f);
                         g.Boss.body.transform.position = Vector2.right * 3;
                         g.Boss.body.Tick(2);
@@ -603,6 +610,7 @@ public static class RelayChecks
             var defaults = ScriptableObject.CreateInstance<NightData>();
             defaults.Generate();
             Require(g.data.Count == defaults.Count, "campaign length");
+            var biomes = new System.Collections.Generic.HashSet<string>();
             var titles = new System.Collections.Generic.HashSet<string>();
             var layouts = new System.Collections.Generic.HashSet<string>();
             for (int i = g.data.Count; i > 0; i--)
@@ -611,8 +619,13 @@ public static class RelayChecks
                 Require(g.Count == 5 && g.remaining >= 120, "setup");
                 CheckTerrain(g);
                 Require(titles.Add(g.Plan.title), "duplicate title " + i);
+                Require(NightData.MapIndex(i) == (i - 1) / 3 && g.night.finale == (i % 3 == 0), "three-night map " + i);
+                if (g.night.finale) Require(biomes.Add(g.night.biome), "duplicate map " + i);
+                else Require(g.night.biome == g.data.nights[i].biome, "map changed mid-run " + i);
                 var expected = defaults.nights[i - 1];
-                Require(g.night.seconds == expected.seconds && g.night.terrain == expected.terrain &&
+                Require(g.night.size == expected.size && g.night.river == expected.river &&
+                    g.night.cliffs == expected.cliffs && g.night.towers == expected.towers &&
+                    g.night.seconds == expected.seconds && g.night.terrain == expected.terrain &&
                     g.night.biome == expected.biome && g.night.finale == expected.finale, "campaign " + i);
                 if (g.night.terrain != NightData.Terrain.Original)
                 {
@@ -646,6 +659,7 @@ public static class RelayChecks
                 for (int j = 0; j < 80; j++) g.Tick(.1f);
                 Require(g.Count > 5, "wave");
             }
+            Require(biomes.Count == 40 && layouts.Count == 105, "campaign coverage");
             Require(g.wood > 25, "harvest");
             int w = g.wood;
             g.ads.ShowRewarded_RescueCaravan(); g.ads.ShowRewarded_RescueCaravan();
@@ -690,17 +704,20 @@ public static class RelayChecks
                 Debug.Log($"Simulated night {id} ended in {g.state}");
                 Require(g.state == GameManager.State.Victory || (id != 1 && g.state == GameManager.State.Defeat), "full run");
             }
-            foreach (int id in new[] { 108, 120 })
+            foreach (int id in new[] { 108, 120, 99, 27, 57, 87, 117 })
             {
                 g.save = new Profile { unlocked = id, gold = 150, levels = new[] { 3, 3, 3, 3, 3, 3 } };
                 g.number = id; g.Preview(); g.Begin();
-                g.Hire(3); g.Hire(4); g.Hire(5); g.Hire(5);
+                int ranged = id >= GameManager.UnlockNight[5] ? 5 : 1;
+                g.Hire(3);
+                g.Hire(id >= GameManager.UnlockNight[4] ? 4 : 2);
+                g.Hire(ranged); g.Hire(ranged);
                 for (int j = 0; j < 2200 && g.state == GameManager.State.Playing; j++)
                 {
                     if (g.choosing) g.Pick(0);
                     if (g.fuel < 75) g.Refuel();
                     if (g.wood < 10) g.ads.ShowRewarded_RescueCaravan();
-                    if (g.gold >= 45) g.Hire(5);
+                    if (g.gold >= g.Price(ranged)) g.Hire(ranged);
                     g.Tick(.1f);
                     Require(g.Count <= 30, "mixed unit limit");
                 }
