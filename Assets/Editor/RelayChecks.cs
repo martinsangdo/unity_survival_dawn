@@ -130,6 +130,57 @@ public static class RelayChecks
         Require(button && button.interactable, name);
         button.onClick.Invoke();
     }
+    static void CheckAdRewards(GameManager g)
+    {
+        var previous = g.save;
+        g.save = new Profile { unlocked = 12 };
+        System.Action pending = null, stale = null;
+        int requests = 0;
+        g.ads.SimulateAd = callback => { requests++; pending = callback; };
+        foreach (int night in new[] { 5, 6, 6, 7, 12 })
+        {
+            g.number = night; g.Preview(); g.Begin();
+            int before = g.save.embers;
+            g.ads.ShowRewarded_DoubleEmbers();
+            Require(g.save.embers == before && pending == null, "no reward during play");
+            g.perk = 1;
+            if (g.night.finale)
+            {
+                g.remaining = 60; g.Tick(.1f);
+                g.Boss.body.Hurt(2000);
+            }
+            g.remaining = .05f; g.Tick(.1f);
+            Require(g.state == GameManager.State.Victory && g.save.embers == before + g.earned, "base reward");
+            stale?.Invoke();
+            Require(!g.doubled, "stale reward");
+            int count = requests;
+            Click("Double embers");
+            if (night == 6 || night == 12)
+            {
+                Require(requests == count + 1 && !g.doubled && pending != null, "requires ad");
+                if (stale == null)
+                {
+                    stale = pending; pending = null;
+                    Click("Camp hub");
+                    stale();
+                    Require(g.save.embers == before + g.earned, "skip ad");
+                    continue;
+                }
+                // Dismiss without earning, then retry and deliver the earned event twice.
+                pending = null;
+                Click("Double embers");
+                Require(requests == count + 2 && !g.doubled, "retry");
+                pending(); pending(); pending = null;
+            }
+            else Require(requests == count, "free doubling");
+            g.ads.ShowRewarded_DoubleEmbers();
+            Require(g.doubled && g.save.embers == before + 2 * g.earned && pending == null, "one bonus");
+            Require(JsonUtility.FromJson<Profile>(PlayerPrefs.GetString("relay.test")).embers == g.save.embers, "saved bonus");
+        }
+        g.ads.SimulateAd = null;
+        g.save = previous;
+    }
+
     static void CheckAudio(GameManager g)
     {
         Require(Object.FindObjectsByType<AudioListener>().Length == 1, "one audio listener");
@@ -187,7 +238,25 @@ public static class RelayChecks
         Click("Campaign map");
         Require(!GameObject.Find("Later nights"), "last campaign page");
         Click("Travel to night " + g.data.Count);
+        var original = g.save;
+        g.save = new Profile { unlocked = g.number, gold = 12, embers = 34 };
+        g.save.levels[5] = 2;
+        string before = JsonUtility.ToJson(g.save);
+        PlayerPrefs.SetString("relay.test", before);
+        Click("Campaign map");
+        Click("Reset progress");
+        Require(!GameObject.Find("Back to camp"), "reset blocks map");
+        Click("Cancel");
+        Require(GameObject.Find("Travel to night " + g.data.Count) && JsonUtility.ToJson(g.save) == before &&
+            PlayerPrefs.GetString("relay.test") == before, "cancel preserves page and progress");
+        Click("Reset progress");
+        Click("Erase progress");
+        string fresh = JsonUtility.ToJson(new Profile());
+        Require(g.number == 1 && GameObject.Find("Start Night 1 with guide") &&
+            JsonUtility.ToJson(g.save) == fresh && PlayerPrefs.GetString("relay.test") == fresh, "reset campaign");
+        g.save = original;
         g.number = g.save.unlocked = unlocked;
+        PlayerPrefs.SetString("relay.test", JsonUtility.ToJson(g.save));
         g.Preview();
         Debug.Log("CAMPAIGN MAP CHECKS PASSED");
     }
@@ -636,6 +705,10 @@ public static class RelayChecks
                 EditorApplication.Exit(0);
                 return;
             }
+            foreach (int level in new[] { -6, 0, 1, 5, 7, 11, 13 })
+                Require(!AdManager.IsRewardMilestone(level), $"unexpected ad at {level}");
+            foreach (int level in new[] { 6, 12, 18, 24 })
+                Require(AdManager.IsRewardMilestone(level), $"missing ad milestone at {level}");
             CheckAudio(g);
             CheckCampaignMap(g);
             CheckBosses(g);
@@ -654,6 +727,11 @@ public static class RelayChecks
             for (int i = g.data.Count; i > 0; i--)
             {
                 g.number = i; g.Preview(); g.Begin();
+                var fauna = g.board.ground.transform.parent.Find("Wildlife");
+                Require(fauna.childCount == 5, "wildlife pool " + i);
+                foreach (Transform animal in fauna)
+                    Require(animal.GetComponent<SpriteRenderer>().enabled && g.board.Open(animal.position),
+                        "wildlife spawn " + i);
                 Require(g.Count == 5 && g.remaining >= 120, "setup");
                 CheckTerrain(g);
                 Require(titles.Add(g.Plan.title), "duplicate title " + i);
@@ -712,6 +790,7 @@ public static class RelayChecks
             Require(g.save.unlocked == 2 && g.save.embers == 20, "victory");
             g.Preview(); g.Upgrade(0);
             Require(JsonUtility.FromJson<Profile>(PlayerPrefs.GetString("relay.test")).levels[0] == 1, "save");
+            CheckAdRewards(g);
             var previous = g.save;
             g.save = JsonUtility.FromJson<Profile>("{\"unlocked\":60,\"gold\":37,\"embers\":42,\"levels\":[1,2,3,4,5,2]}");
             foreach (int boundary in new[] { 60, g.data.Count })

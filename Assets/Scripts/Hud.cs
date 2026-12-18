@@ -13,6 +13,9 @@ namespace Torchlight
         readonly string[] percent = new string[101];
         readonly Text[] stats = new Text[6];
         readonly string[] numbers = new string[10000], times = new string[211];
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Button privacyButton, bonusButton;
+#endif
         Text objective, title, balance, hint, result, bonus, revive;
         RectTransform camp, shop, midnight;
         Text location, instructions, previousNight, nextNight, startNight, openShop;
@@ -68,6 +71,10 @@ namespace Torchlight
             Box("Shade", root, 0, 0, 1, 1).gameObject.AddComponent<Image>().color = new Color(0, .04f, .08f, .88f);
             root = camp = Box("Camp", panels[1], 0, 0, 1, 1);
             Label("HEROES BY FIRE", .05f, .884f, .9f, .09f, 40);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            privacyButton = Label("Ad privacy", .80f, .89f, .18f, .08f, 22, g.ads.Privacy).GetComponentInParent<Button>(true);
+            privacyButton.gameObject.SetActive(false);
+#endif
             location = Label("", .16f, .78f, .68f, .08f, 25, accent: true);
             title = Label("", .16f, .68f, .68f, .1f, 43);
             previousNight = Label("<", .035f, .71f, .115f, .12f, 36, () => Change(-1));
@@ -104,6 +111,9 @@ namespace Torchlight
             Box("Shade", root, 0, 0, 1, 1).gameObject.AddComponent<Image>().color = Ink;
             result = Label("", 0, .56f, 1, .26f, 52);
             bonus = Label("Double embers", .26f, .43f, .48f, .11f, 34, g.ads.ShowRewarded_DoubleEmbers);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            bonusButton = bonus.GetComponentInParent<Button>(true);
+#endif
             revive = Label("First light  +45% fuel", .26f, .43f, .48f, .11f, 34, g.ads.ShowRewarded_FirstLight);
             Label("Camp hub", .26f, .29f, .48f, .11f, 34, () => { if (g.state == GameManager.State.Victory) g.number = Mathf.Min(g.data.Count, g.number + 1); g.Preview(); }, true);
         }
@@ -145,8 +155,33 @@ namespace Torchlight
                 badges[row].color = Gold;
                 root = route;
             }
-            Label("Back to camp", .23f, .035f, .54f, .105f, 28, () => ShowShop(false), true);
+            var dialog = Box("Reset confirmation", panels[1], 0, 0, 1, 1);
+            Label("Back to camp", .03f, .035f, .54f, .105f, 28, () => ShowShop(false), true);
+            Label("Reset progress", .62f, .035f, .35f, .105f, 24, () =>
+            {
+                route.gameObject.SetActive(false);
+                dialog.gameObject.SetActive(true);
+            });
             route.gameObject.SetActive(false);
+
+            dialog.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .55f);
+            root = Box("Reset card", dialog, .12f, .2f, .76f, .6f);
+            root.gameObject.AddComponent<Image>().color = Ink;
+            Label("Erase all progress?", .04f, .72f, .92f, .2f, 40);
+            Label("You'll lose all unlocked nights, upgrades, gold and embers.\nYou'll start at Night 1. This can't be undone.",
+                .05f, .36f, .9f, .34f, 27, accent: true);
+            Label("Cancel", .05f, .08f, .42f, .2f, 28, () =>
+            {
+                dialog.gameObject.SetActive(false);
+                route.gameObject.SetActive(true);
+            }, true);
+            var erase = Label("Erase progress", .53f, .08f, .42f, .2f, 28, () =>
+            {
+                dialog.gameObject.SetActive(false);
+                g.ResetProgress();
+            });
+            erase.color = new Color32(125, 24, 24, 255);
+            dialog.gameObject.SetActive(false);
         }
         void ShowRoute(int night)
         {
@@ -259,6 +294,18 @@ namespace Torchlight
         void LateUpdate() => UpdateStats();
         void UpdateStats()
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (camp.gameObject.activeInHierarchy)
+            {
+                if (privacyButton.gameObject.activeSelf != g.ads.PrivacyRequired)
+                    privacyButton.gameObject.SetActive(g.ads.PrivacyRequired);
+                privacyButton.interactable = !g.ads.Busy;
+            }
+            if (g.state == GameManager.State.Victory)
+                bonusButton.interactable = !g.ads.RequiresAd(g.number) || !g.ads.Busy;
+#endif
+            if (g.state == GameManager.State.Victory && !g.doubled)
+                bonus.text = g.ads.RequiresAd(g.number) ? g.ads.OfferLabel : "Double embers";
             if (Screen.safeArea != safe) { Layout(); FitActions(); }
             if (!g.Running) return;
             int s = Mathf.CeilToInt(g.remaining), f = Mathf.CeilToInt(100 * g.fuel / g.MaxFuel);

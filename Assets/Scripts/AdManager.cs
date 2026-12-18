@@ -2,13 +2,54 @@ using UnityEngine;
 namespace Torchlight
 {
     using UnityEngine.Events;
-    public class AdManager : MonoBehaviour
+    public partial class AdManager : MonoBehaviour
     {
-        public UnityEvent flare = new(), caravan = new(), revive = new(), reward = new(), interstitial = new();
+        public UnityEvent flare = new(), caravan = new(), revive = new(), interstitial = new();
+        public static bool IsRewardMilestone(int level) => level > 0 && level % 6 == 0;
+
         public void ShowRewarded_ScoutFlare() => flare.Invoke();
         public void ShowRewarded_RescueCaravan() => caravan.Invoke();
         public void ShowRewarded_FirstLight() => revive.Invoke();
-        public void ShowRewarded_DoubleEmbers() => reward.Invoke();
+#if UNITY_EDITOR
+        public System.Action<System.Action> SimulateAd;
+#endif
+        public bool RequiresAd(int level)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            return IsRewardMilestone(level);
+#elif UNITY_EDITOR
+            return SimulateAd != null && IsRewardMilestone(level);
+#else
+            return false;
+#endif
+        }
+
+        public string OfferLabel
+        {
+            get
+            {
+#if UNITY_ANDROID && !UNITY_EDITOR
+                if (showing != null) return "Ad in progress";
+                if (busy) return "Loading ad…";
+                if (ready == null || Time.realtimeSinceStartup >= expires) return "Ad unavailable • Retry";
+#endif
+                return "Watch ad to double embers";
+            }
+        }
+
+        public void ShowRewarded_DoubleEmbers()
+        {
+            var game = GetComponent<GameManager>();
+            if (game.state != GameManager.State.Victory || game.doubled) return;
+            int attempt = game.Attempt;
+            void Grant() => game.DoubleEmbers(attempt);
+            if (!RequiresAd(game.number)) { Grant(); return; }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            Play(Grant);
+#elif UNITY_EDITOR
+            SimulateAd(Grant);
+#endif
+        }
         public void ShowInterstitial_GameOver() => interstitial.Invoke();
     }
 }

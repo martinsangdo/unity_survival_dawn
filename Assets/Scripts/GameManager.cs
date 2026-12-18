@@ -80,6 +80,7 @@ namespace Torchlight
             save = JsonUtility.FromJson<Profile>(PlayerPrefs.GetString(Key, "")) ?? new Profile();
             number = Mathf.Clamp(save.unlocked, 1, data.Count);
             Art.Build(); board = new Board();
+            wildlife = new Wildlife(board.ground.transform.parent);
             for (int i = 0; i < 100; i++) digits[i] = Art.Get(i.ToString());
             pan = Camera.main.gameObject.AddComponent<CameraPanController>(); pan.game = this;
             fire = Make("fire").gameObject.AddComponent<LightPulse>();
@@ -111,14 +112,17 @@ namespace Torchlight
                 if (state != State.Defeat || remaining <= 0 || remaining >= 30 || revived) return;
                 revived = true; fuel = MaxFuel * .45f; stun = 3; state = State.Playing; hud.Refresh();
             });
-            ads.reward.AddListener(() =>
-            {
-                if (state != State.Victory || doubled) return;
-                doubled = true; save.embers += earned; Persist(); hud.Refresh();
-            });
             Guide = new FirstNight(this); hud = gameObject.AddComponent<Hud>(); hud.Init(this); Preview();
         }
         void Persist() { PlayerPrefs.SetString(Key, JsonUtility.ToJson(save)); PlayerPrefs.Save(); }
+        public void ResetProgress()
+        {
+            if (state != State.Prep) return;
+            save = new Profile();
+            number = save.unlocked;
+            Persist();
+            Preview();
+        }
         public void Upgrade(int i)
         {
             int cost = data.upgradeCost * (Level(i) + 1);
@@ -162,6 +166,7 @@ namespace Torchlight
                 } while (p.magnitude < 2.4f || !board.Open(p) || Occupied(p, i));
                 r.transform.position = p;
             }
+            wildlife.Scatter(radius, p => board.Meadow(p) && !Occupied(p, trees.Length));
             fuel = MaxFuel; Pulse(); dark.enabled = true; hud.Refresh();
         }
         bool Occupied(Vector2 p, int limit)
@@ -171,8 +176,20 @@ namespace Torchlight
             foreach (var b in lights.items) if (b.gameObject.activeSelf && Vector2.Distance(b.transform.position, p) < 1) return true;
             return false;
         }
+        internal int Attempt { get; private set; }
+
+        internal void DoubleEmbers(int attempt)
+        {
+            if (attempt != Attempt || state != State.Victory || doubled) return;
+            doubled = true;
+            save.embers += earned;
+            Persist();
+            hud.Refresh();
+        }
+
         public void Begin()
         {
+            Attempt++;
             Guide.Skip(); ClearSelection(); Priority = null;
             state = State.Playing; choosing = usedFlare = usedWood = revived = doubled = false;
             remaining = night.seconds; perk = -1; mode = 0; flare = stun = sparks = 0; towerClock = 5;
@@ -374,10 +391,16 @@ namespace Torchlight
             if (perk == 4) wood += 45;
             hud.Refresh();
         }
-        void Update() { if (Running) Tick(Time.deltaTime); }
+        Wildlife wildlife;
+        void Update()
+        {
+            if (state == State.Prep && !hud.MenuOpen) wildlife.Tick(Time.deltaTime);
+            if (Running) Tick(Time.deltaTime);
+        }
         public void Tick(float dt)
         {
             if (!Running || Guide.Paused || hud.MenuOpen) return;
+            wildlife.Tick(dt);
             remaining = Mathf.Max(0, remaining - dt); flare -= dt; stun -= dt;
             if (remaining <= 0 && BossPending)
             {

@@ -124,6 +124,12 @@ namespace Torchlight
 
         int Index(Vector2 p) => Mathf.Clamp(Mathf.RoundToInt(p.x) + size / 2, 0, size - 1) + 40 * Mathf.Clamp(Mathf.RoundToInt(p.y) + size / 2, 0, size - 1);
         Vector2 Pos(int i) => new Vector2(i % 40 - size / 2, i / 40 - size / 2);
+        internal bool Meadow(Vector2 p)
+        {
+            var tile = ground.GetTile(new Vector3Int((int)p.x, (int)p.y, 0));
+            return tile == tiles[0] || tile == tiles[1];
+        }
+
         public bool Open(Vector2 p) => !wall[Index(p)] && (Pos(Index(p)) - p).sqrMagnitude <= .501f;
         // A clear bounding rectangle guarantees a straight walk, even for
         // fractional positions. Otherwise route through adjacent open cells.

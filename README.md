@@ -123,6 +123,12 @@ The optional guide pauses for instructions, tree selection, refueling and recrui
 4. For Android use Build And Run with a connected device. For iOS export an Xcode project, select the signing team and run on a device.
 5. Profile on hardware with a busy final wave. Check touch cancellation, notches, resume behavior, GC Alloc, frame time and thermal throttling. The requested 60 fps is a target. Device performance is unmeasured.
 
+### Rewarded ads
+
+On Android, victories on Nights 6, 12, 18 and every subsequent multiple of six offer an optional ad for double embers, including replays. Camp hub always keeps the base payout. Other nights double for free. A failed or dismissed ad gives no bonus. If an ad is unavailable, tap Retry to load another, then tap Watch when ready.
+
+Android development builds use Google's test rewarded unit. Release builds use the production unit in `AdManager.Android.cs`. Confirm consent messages in AdMob Privacy & messaging before release. Check a development build on a device for dismissal, completion, offline retry, and the Ad privacy button in camp when required. The Unity Editor and other platforms keep free doubling. The iOS app ID is Google's sample placeholder for the plugin export check. iOS ads are disabled.
+
 ## Repeatable checks
 
 Close the editor for this project and run from this directory on macOS.
