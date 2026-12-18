@@ -1,4 +1,4 @@
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Ump.Api;
 using UnityEngine;
@@ -7,9 +7,15 @@ namespace Torchlight
 {
     public partial class AdManager
     {
+#if UNITY_IOS
+        static string UnitId => Debug.isDebugBuild
+            ? "ca-app-pub-3940256099942544/1712485313"
+            : AdManager.IosRewardedUnit;
+#else
         static string UnitId => Debug.isDebugBuild
             ? "ca-app-pub-3940256099942544/5224354917"
             : "ca-app-pub-8762959223087619/7167509031";
+#endif
         RewardedAd ready, showing;
         bool initialized, busy;
         float expires;
@@ -61,7 +67,11 @@ namespace Torchlight
         {
             if (busy || showing != null || !initialized || !ConsentInformation.CanRequestAds()) return;
             busy = true;
-            RewardedAd.Load(UnitId, new AdRequest(), (ad, error) => unity.Post(_ =>
+            var request = new AdRequest();
+#if UNITY_IOS
+            request.Extras.Add("npa", "1");
+#endif
+            RewardedAd.Load(UnitId, request, (ad, error) => unity.Post(_ =>
             {
                 if (!this) { ad?.Destroy(); return; }
                 busy = false;

@@ -13,7 +13,7 @@ namespace Torchlight
         readonly string[] percent = new string[101];
         readonly Text[] stats = new Text[6];
         readonly string[] numbers = new string[10000], times = new string[211];
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
         Button privacyButton, bonusButton;
 #endif
         Text objective, title, balance, hint, result, bonus, revive;
@@ -70,9 +70,12 @@ namespace Torchlight
             root = panels[1];
             Box("Shade", root, 0, 0, 1, 1).gameObject.AddComponent<Image>().color = new Color(0, .04f, .08f, .88f);
             root = camp = Box("Camp", panels[1], 0, 0, 1, 1);
-            Label("HEROES BY FIRE", .05f, .884f, .9f, .09f, 40);
-#if UNITY_ANDROID && !UNITY_EDITOR
-            privacyButton = Label("Ad privacy", .80f, .89f, .18f, .08f, 22, g.ads.Privacy).GetComponentInParent<Button>(true);
+            Label("HEROES BY FIRE", .21f, .884f, .58f, .09f, 40);
+            if (!string.IsNullOrEmpty(AdManager.PrivacyPolicyUrl))
+                Label("Privacy policy", .02f, .865f, .18f, .12f, 22,
+                    () => Application.OpenURL(AdManager.PrivacyPolicyUrl));
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+            privacyButton = Label("Ad privacy", .80f, .865f, .18f, .12f, 22, g.ads.Privacy).GetComponentInParent<Button>(true);
             privacyButton.gameObject.SetActive(false);
 #endif
             location = Label("", .16f, .78f, .68f, .08f, 25, accent: true);
@@ -111,7 +114,7 @@ namespace Torchlight
             Box("Shade", root, 0, 0, 1, 1).gameObject.AddComponent<Image>().color = Ink;
             result = Label("", 0, .56f, 1, .26f, 52);
             bonus = Label("Double embers", .26f, .43f, .48f, .11f, 34, g.ads.ShowRewarded_DoubleEmbers);
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
             bonusButton = bonus.GetComponentInParent<Button>(true);
 #endif
             revive = Label("First light  +45% fuel", .26f, .43f, .48f, .11f, 34, g.ads.ShowRewarded_FirstLight);
@@ -294,7 +297,7 @@ namespace Torchlight
         void LateUpdate() => UpdateStats();
         void UpdateStats()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
             if (camp.gameObject.activeInHierarchy)
             {
                 if (privacyButton.gameObject.activeSelf != g.ads.PrivacyRequired)

@@ -112,7 +112,7 @@ The optional guide pauses for instructions, tree selection, refueling and recrui
 - Art loads Assets/Resources/TinySwords.png at 64 PPU with point filtering. LightPulse animates the flames and uses a separate radial SpriteMask. Darkness is a masked 235/255 black overlay. Damage digits, sparks and masks are generated separately.
 - The runtime preallocates 5 workers with carried logs, 8 defenders, 25 enemy slots, 24 beacons and 128 shared effects. Recruiting and spawning share the 30-actor limit. The pool recycles enemy instances with a generation counter so old arrows cannot hit a reused slot.
 - Hud uses uGUI, safe-area anchors and cached numeric labels. CameraPanController uses legacy touch and mouse input. Leave Active Input Handling set to Input Manager or Both.
-- AdManager events grant offline rewards immediately. No SDK, network service or ad impression is involved. Each reward is limited to one use per run. The interstitial event has no subscriber.
+- Flare, caravan and first light events grant offline rewards immediately. Ember doubling follows the mobile ad rules below. Each reward is limited to one use per run. The interstitial event has no subscriber.
 - PlayerPrefs key relay.v1 stores JSON. Wins bank remaining gold above the free starting allowance and unlock the next night. Losses leave the previous bank intact. Camp purchases and double rewards save immediately. No mid-run checkpoint is stored.
 
 ## Mobile builds
@@ -125,9 +125,9 @@ The optional guide pauses for instructions, tree selection, refueling and recrui
 
 ### Rewarded ads
 
-On Android, victories on Nights 6, 12, 18 and every subsequent multiple of six offer an optional ad for double embers, including replays. Camp hub always keeps the base payout. Other nights double for free. A failed or dismissed ad gives no bonus. If an ad is unavailable, tap Retry to load another, then tap Watch when ready.
+On Android and iOS, victories on Nights 6, 12, 18 and every subsequent multiple of six offer an optional ad for double embers, including replays. Camp hub always keeps the base payout. Other nights double for free. A failed or dismissed ad gives no bonus. If an ad is unavailable, tap Retry to load another, then tap Watch when ready.
 
-Android development builds use Google's test rewarded unit. Release builds use the production unit in `AdManager.Android.cs`. Confirm consent messages in AdMob Privacy & messaging before release. Check a development build on a device for dismissal, completion, offline retry, and the Ad privacy button in camp when required. The Unity Editor and other platforms keep free doubling. The iOS app ID is Google's sample placeholder for the plugin export check. iOS ads are disabled.
+Development builds use Google's platform-specific test rewarded units. Release builds use the corresponding production units in AdManager.Mobile.cs and AdManager.cs. Editor play defaults to free doubling unless a test injects an ad callback. See [iOS submission notes](AppStore/README.md) for export commands, consent setup, and device checks.
 
 ## Repeatable checks
 
